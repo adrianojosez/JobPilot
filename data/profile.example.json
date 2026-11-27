@@ -1,0 +1,69 @@
+{
+  "basics": {
+    "fullName": "[PREENCHER]",
+    "email": "[PREENCHER]",
+    "phone": "[PREENCHER]",
+    "location": "Santos, SP",
+    "country": "Brazil",
+    "headline": "[PREENCHER — ex.: Desenvolvedor Full Stack | TypeScript, React, Node.js]",
+    "links": { "linkedin": "[PREENCHER]", "github": "[PREENCHER]", "portfolio": "[PREENCHER]" },
+    "summaryFacts": [
+      { "id": "sum-1", "text": "[PREENCHER — um fato verificável por item, ex.: '6 anos de experiência com desenvolvimento web']" }
+    ]
+  },
+  "preferences": {
+    "workModes": ["remote", "hybrid", "onsite"],
+    "employmentTypes": ["PJ", "CLT", "international_contract"],
+    "targetSeniorities": ["mid", "senior", "lead"],
+    "targetTitleKeywords": [
+      "full stack", "fullstack", "full-stack", "front end", "front-end", "frontend",
+      "react", "next.js", "software engineer", "software developer", "web developer",
+      "desenvolvedor", "engenheiro de software", "tech lead", "arquiteto", "software architect",
+      "product owner", "technical product"
+    ],
+    "mustHaveAnyStack": ["TypeScript", "JavaScript", "React", "Next.js", "Node.js"],
+    "primaryStack": ["TypeScript", "JavaScript", "React", "Next.js", "Node.js", "HTML", "CSS", "SQL", "PostgreSQL", "REST APIs", "Git"],
+    "niceToHaveStack": ["SQL Server", "Google Tag Manager", "Analytics", "SEO", "Angular", "React Native", ".NET", "C#", "PHP"],
+    "blockedStack": [],
+    "blockedCompanies": [],
+    "onsiteLocations": ["Santos", "São Vicente", "Baixada Santista", "Guarujá", "Praia Grande", "Cubatão"],
+    "remoteRegionsOk": ["Brazil", "Brasil", "LATAM", "Latin America", "Americas", "South America", "Worldwide", "Anywhere", "Global"],
+    "minSalary": [],
+    "languages": ["pt-BR", "en"]
+  },
+  "experience": [
+    {
+      "id": "exp-1",
+      "company": "[PREENCHER]",
+      "title": "[PREENCHER]",
+      "location": "[PREENCHER]",
+      "start": "2020-01",
+      "end": null,
+      "tech": ["[PREENCHER]"],
+      "bullets": [
+        { "id": "exp-1-b1", "text": "[PREENCHER — realização real e verificável]", "metrics": [], "tech": [] }
+      ]
+    }
+  ],
+  "education": [
+    { "id": "edu-1", "institution": "[PREENCHER]", "degree": "[PREENCHER]", "start": "2015-01", "end": "2019-12" }
+  ],
+  "certifications": [],
+  "projects": [],
+  "skills": [
+    { "id": "sk-1", "name": "TypeScript", "level": "advanced", "years": 0, "aliases": ["TS"] },
+    { "id": "sk-2", "name": "React", "level": "advanced", "years": 0, "aliases": ["React.js"] },
+    { "id": "sk-3", "name": "Node.js", "level": "advanced", "years": 0, "aliases": ["NodeJS"] }
+  ],
+  "languages": [
+    { "name": "Português", "level": "Nativo" },
+    { "name": "Inglês", "level": "[PREENCHER — ex.: Intermediário]" }
+  ],
+  "screeningFacts": {
+    "workAuthorization": "Autorizado a trabalhar no Brasil",
+    "noticePeriod": "[PREENCHER]",
+    "salaryExpectation": "[PREENCHER]",
+    "relocation": "[PREENCHER]",
+    "availability": "[PREENCHER]"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+data/profile.json
+data/*.db
+data/*.db-*
+output/
+playwright/.auth/
+*.log

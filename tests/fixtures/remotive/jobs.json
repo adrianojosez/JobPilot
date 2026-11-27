@@ -1,0 +1,27 @@
+{
+  "job-count": 2,
+  "jobs": [
+    {
+      "id": 5001,
+      "url": "https://remotive.com/remote-jobs/software-dev/senior-react-developer-5001",
+      "title": "Senior React Developer",
+      "company_name": "Acme Labs",
+      "category": "Software Development",
+      "job_type": "contract",
+      "publication_date": "2026-11-24T09:00:00",
+      "candidate_required_location": "Worldwide",
+      "description": "<p>Join our team to build the product with <b>React</b>, TypeScript and Next.js. You will work with the team on REST APIs and GraphQL. Experience with Git and testing is a plus.</p>"
+    },
+    {
+      "id": 5002,
+      "url": "https://remotive.com/remote-jobs/software-dev/senior-rails-developer-5002",
+      "title": "Senior Full Stack Developer",
+      "company_name": "Foo Inc",
+      "category": "Software Development",
+      "job_type": "full_time",
+      "publication_date": "2026-11-24T09:00:00",
+      "candidate_required_location": "USA Only",
+      "description": "<p>Ruby on Rails and React for our team.</p>"
+    }
+  ]
+}

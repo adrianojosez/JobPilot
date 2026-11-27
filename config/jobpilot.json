@@ -1,0 +1,16 @@
+{
+  "mode": "SUGGEST_ONLY",
+  "minScore": 50,
+  "weights": {
+    "stack": 40,
+    "title": 15,
+    "workMode": 15,
+    "seniority": 10,
+    "salary": 10,
+    "employment": 5,
+    "freshness": 5
+  },
+  "maxJobAgeDays": 45,
+  "http": { "minIntervalMs": 1500, "jitterMs": 700, "maxRetries": 3, "timeoutMs": 20000 },
+  "dbPath": "data/jobpilot.db"
+}

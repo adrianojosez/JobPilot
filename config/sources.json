@@ -1,0 +1,5 @@
+{
+  "greenhouse": { "boards": ["gitlab"] },
+  "lever": { "companies": [] },
+  "remotive": { "categories": ["software-dev"], "searches": [] }
+}

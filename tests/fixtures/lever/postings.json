@@ -1,0 +1,23 @@
+[
+  {
+    "id": "aaa-111",
+    "text": "Desenvolvedor Full Stack Pleno",
+    "hostedUrl": "https://jobs.lever.co/beta/aaa-111",
+    "applyUrl": "https://jobs.lever.co/beta/aaa-111/apply",
+    "createdAt": 1795000000000,
+    "workplaceType": "remote",
+    "descriptionPlain": "Buscamos pessoa desenvolvedora para atuar com TypeScript, React, Next.js e Node.js em nossa equipe. Contratação PJ. Experiência com PostgreSQL e Git.",
+    "categories": { "location": "Brasil", "commitment": "PJ", "team": "Engenharia" },
+    "lists": [{ "text": "Requisitos", "content": "<li>REST APIs</li><li>SQL</li>" }],
+    "salaryRange": { "currency": "BRL", "interval": "per-month-salary", "min": 9000, "max": 12000 }
+  },
+  {
+    "id": "bbb-222",
+    "text": "Backend Engineer (Go)",
+    "hostedUrl": "https://jobs.lever.co/beta/bbb-222",
+    "createdAt": 1795000000000,
+    "workplaceType": "on-site",
+    "descriptionPlain": "Golang services, Kubernetes and AWS.",
+    "categories": { "location": "São Paulo", "commitment": "Full-time" }
+  }
+]
