@@ -33,6 +33,36 @@ button{border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointe
 .human{background:#fff4d6;padding:2px 6px;border-radius:4px}.muted{color:#5b6270;font-size:12px}
 `;
 
+/** Rótulos exibidos na UI. Os valores originais (enum) seguem inalterados em URLs, banco e API. */
+export const STATUS_LABEL: Record<string, string> = {
+  NEW: 'Nova',
+  SCORED: 'Pontuada',
+  TAILORED: 'Currículo gerado',
+  QUEUED_REVIEW: 'Em revisão',
+  APPLIED: 'Aplicada',
+  INTERVIEW: 'Entrevista',
+  REJECTED: 'Rejeitada',
+  SKIPPED: 'Pulada',
+  FAILED: 'Falhou',
+};
+const EMPLOYMENT_LABEL: Record<string, string> = {
+  CLT: 'CLT',
+  PJ: 'PJ',
+  international_contract: 'Contrato internacional',
+  internship: 'Estágio',
+  other: 'Outro',
+  unknown: 'Não informado',
+};
+const WORKMODE_LABEL: Record<string, string> = {
+  remote: 'Remoto',
+  hybrid: 'Híbrido',
+  onsite: 'Presencial',
+  unknown: 'Não informado',
+};
+export const statusLabel = (s: string) => STATUS_LABEL[s] ?? s;
+export const employmentLabel = (s: string) => EMPLOYMENT_LABEL[s] ?? s;
+export const workModeLabel = (s: string) => WORKMODE_LABEL[s] ?? s;
+
 export function layout(title: string, body: string): string {
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} — JobPilot</title><style>${CSS}</style><script src="/static/htmx.min.js"></script></head>
@@ -41,7 +71,8 @@ export function layout(title: string, body: string): string {
 
 export function funnel(counts: Record<string, number>, active: string): string {
   return `<div class="funnel">${STATUSES.map(
-    (s) => `<a href="/?status=${s}" class="${s === active ? 'on' : ''}"><small>${s}</small><b>${counts[s] ?? 0}</b></a>`,
+    (s) =>
+      `<a href="/?status=${s}" class="${s === active ? 'on' : ''}" title="${s}"><small>${esc(statusLabel(s))}</small><b>${counts[s] ?? 0}</b></a>`,
   ).join('')}</div>`;
 }
 
@@ -57,13 +88,13 @@ export function alertsFragment(items: { level: string; jobId: string; message: s
 
 export function jobTable(rows: JobRow[]): string {
   if (!rows.length) return '<p class="muted">Nenhuma vaga neste status.</p>';
-  return `<table><tr><th>Score</th><th>Empresa / Cargo</th><th>Regime / Modalidade</th><th>Prós e contras</th><th></th></tr>${rows
+  return `<table><tr><th>Pontuação</th><th>Empresa / Cargo</th><th>Regime / Modalidade</th><th>Prós e contras</th><th></th></tr>${rows
     .map((r) => {
       const p = r.posting;
       const d = r.scoreDetail;
       return `<tr><td><span class="score">${r.score ?? '—'}</span></td>
 <td><b>${esc(p.company)}</b><br>${esc(p.title)}<br><span class="muted">${esc(p.source)} · ${esc(p.location ?? '')}</span></td>
-<td>${esc(p.employmentType)} / ${esc(p.workMode)}</td>
+<td>${esc(employmentLabel(p.employmentType))} / ${esc(workModeLabel(p.workMode))}</td>
 <td>${(d?.pros ?? []).slice(0, 3).map((x) => `<div class="pro">+ ${esc(x)}</div>`).join('')}${(d?.cons ?? []).slice(0, 3).map((x) => `<div class="con">− ${esc(x)}</div>`).join('')}</td>
 <td><a href="/jobs/${esc(r.id)}">Inspecionar →</a></td></tr>`;
     })
@@ -95,7 +126,7 @@ export function actionsFragment(row: JobRow, opts: { running: boolean; message?:
     )
     .join('');
   return `<div id="actions" hx-get="/jobs/${esc(row.id)}/actions" hx-trigger="every 4s" hx-swap="outerHTML">
-<div><b>Status:</b> ${esc(row.status)}${opts.running ? ' — <i>executor em andamento (veja a janela do navegador)</i>' : ''}</div>
+<div><b>Situação:</b> <span title="${esc(row.status)}">${esc(statusLabel(row.status))}</span>${opts.running ? ' — <i>executor em andamento (veja a janela do navegador)</i>' : ''}</div>
 ${opts.message ? `<div class="alert warn">${esc(opts.message)}</div>` : ''}
 <p>${buttons || '<span class="muted">Sem ações disponíveis neste status.</span>'}</p></div>`;
 }
@@ -104,7 +135,7 @@ export function eventsTable(events: { ts: string; fromStatus: string | null; toS
   return `<table><tr><th>Quando</th><th>Transição</th><th>Motivo</th></tr>${events
     .map(
       (e) =>
-        `<tr><td class="muted">${esc(e.ts)}</td><td>${esc(e.fromStatus ?? '∅')} → ${esc(e.toStatus)}</td><td>${esc(e.reason ?? '')}</td></tr>`,
+        `<tr><td class="muted">${esc(e.ts)}</td><td title="${esc(e.fromStatus ?? '')} → ${esc(e.toStatus)}">${esc(e.fromStatus ? statusLabel(e.fromStatus) : '∅')} → ${esc(statusLabel(e.toStatus))}</td><td>${esc(e.reason ?? '')}</td></tr>`,
     )
     .join('')}</table>`;
 }

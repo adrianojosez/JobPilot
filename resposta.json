@@ -1,0 +1,101 @@
+{
+  "resume": {
+    "language": "en",
+    "summary": [
+      {
+        "text": "Full Stack and Front-End Developer building web applications with TypeScript, React and Node.js, including the TimeKeeping platform.",
+        "sourceIds": ["exp-3-b2"]
+      },
+      {
+        "text": "Hands-on experience with technical SEO, GA4 and Google Tag Manager on production websites and landing pages.",
+        "sourceIds": ["exp-1-b1", "exp-1-b2", "exp-1-b3"]
+      },
+      {
+        "text": "Technologist degree in Systems Analysis and Development (ADS) from Fatec Baixada Santista.",
+        "sourceIds": ["sum-2"]
+      }
+    ],
+    "experience": [
+      {
+        "id": "exp-3",
+        "bullets": [
+          {
+            "text": "Developed and evolved the TimeKeeping platform across front-end and back-end using HTML5, CSS3, JavaScript, TypeScript, React, Angular, Node.js, .NET, C# and SQL Server.",
+            "sourceIds": ["exp-3-b2"]
+          },
+          {
+            "text": "Started as a Front-End intern and moved into a Full Stack Developer role at the same company.",
+            "sourceIds": ["exp-3-b1"]
+          },
+          {
+            "text": "Worked with routines in Azure DevOps.",
+            "sourceIds": ["exp-3-b3"]
+          }
+        ]
+      },
+      {
+        "id": "exp-1",
+        "bullets": [
+          {
+            "text": "Developed, maintained and optimized production institutional websites and landing pages.",
+            "sourceIds": ["exp-1-b1"]
+          },
+          {
+            "text": "Implemented and audited technical SEO.",
+            "sourceIds": ["exp-1-b2"]
+          },
+          {
+            "text": "Set up GA4 and Google Tag Manager, with conversion integrations in RD Station.",
+            "sourceIds": ["exp-1-b3"]
+          },
+          {
+            "text": "Built reports and queries in SQL and Metabase.",
+            "sourceIds": ["exp-1-b4"]
+          }
+        ]
+      },
+      {
+        "id": "exp-2",
+        "bullets": [
+          {
+            "text": "Built websites, high-conversion landing pages and web applications for clients on demand.",
+            "sourceIds": ["exp-2-b1"]
+          },
+          {
+            "text": "Configured technical SEO and analytics tracking (GA4/GTM).",
+            "sourceIds": ["exp-2-b2"]
+          }
+        ]
+      }
+    ],
+    "skills": ["sk-1", "sk-3", "sk-5", "sk-2", "sk-9", "sk-8", "sk-6", "sk-7", "sk-4", "sk-12", "sk-14", "sk-17", "sk-18", "sk-19"],
+    "projects": [
+      {
+        "id": "proj-1",
+        "text": "SaaS platform for social media content approval, built with Next.js, TypeScript, PostgreSQL and Prisma.",
+        "sourceIds": ["proj-1"]
+      }
+    ]
+  },
+  "cover": {
+    "language": "en",
+    "recruiterMessage": {
+      "text": "Hi! I'm a Full Stack and Front-End developer with hands-on TypeScript and React experience, including the TimeKeeping platform, and I'd love to be considered for the Senior Software Engineer, Frontend role at VTEX.",
+      "sourceIds": ["exp-3-b2"]
+    },
+    "paragraphs": [
+      {
+        "text": "I'm applying for the Senior Software Engineer, Frontend position. My front-end work centers on TypeScript, React and CSS3, which I used while developing and evolving the TimeKeeping platform, and I also built the Feed Approve SaaS with Next.js and TypeScript.",
+        "sourceIds": ["exp-3-b2", "proj-1"]
+      },
+      {
+        "text": "I also develop, maintain and optimize production websites and landing pages, where I implemented technical SEO and set up GA4 and Google Tag Manager.",
+        "sourceIds": ["exp-1-b1", "exp-1-b2", "exp-1-b3"]
+      },
+      {
+        "text": "I would be glad to talk about how my background could contribute to your front-end team.",
+        "sourceIds": ["sum-1"]
+      }
+    ]
+  }
+}

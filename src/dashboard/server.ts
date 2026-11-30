@@ -10,7 +10,7 @@ import type { ScreeningAnswer } from '../tailoring/schemas';
 import type { JobStatus } from '../schemas/application-record';
 import type { Tracker } from '../tracker/db';
 import { assertTransition } from '../tracker/state-machine';
-import { actionsFragment, alertsFragment, esc, eventsTable, funnel, jobTable, layout, STATUSES } from './views';
+import { actionsFragment, alertsFragment, esc, eventsTable, employmentLabel, funnel, jobTable, layout, STATUSES, statusLabel, workModeLabel } from './views';
 
 export class MemoryNotifier implements Notifier {
   items: { level: string; jobId: string; message: string; ts: string }[] = [];
@@ -84,7 +84,7 @@ export function buildDashboard(deps: DashboardDeps): FastifyInstance {
     const status = (STATUSES as string[]).includes(q ?? '') ? (q as JobStatus) : 'QUEUED_REVIEW';
     const body = `${funnel(tracker.countByStatus(), status)}
 <div class="card"><h3>Alertas do executor</h3><div hx-get="/alerts" hx-trigger="every 5s" hx-swap="innerHTML">${alertsFragment(notifier.items)}</div></div>
-<h2>${esc(status)}</h2>${jobTable(tracker.list([status]))}`;
+<h2>${esc(statusLabel(status))}</h2>${jobTable(tracker.list([status]))}`;
     return reply.type('text/html').send(layout('Funil', body));
   });
 
@@ -104,10 +104,10 @@ export function buildDashboard(deps: DashboardDeps): FastifyInstance {
     const hasPdf = existsSync(join(outRoot, id, 'resume.pdf'));
 
     const left = `<div class="card"><h3>Vaga original</h3>
-<p><b>${esc(p.company)}</b> — ${esc(p.title)}<br><span class="muted">${esc(p.source)} · ${esc(p.location ?? '')} · ${esc(p.employmentType)} / ${esc(p.workMode)}</span><br>
+<p><b>${esc(p.company)}</b> — ${esc(p.title)}<br><span class="muted">${esc(p.source)} · ${esc(p.location ?? '')} · ${esc(employmentLabel(p.employmentType))} / ${esc(workModeLabel(p.workMode))}</span><br>
 <a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">Abrir vaga original ↗</a></p>
 <pre>${esc(p.descriptionText)}</pre></div>
-<div class="card"><h3>Score ${row.score ?? '—'}</h3>
+<div class="card"><h3>Pontuação ${row.score ?? '—'}</h3>
 ${(d?.pros ?? []).map((x) => `<div class="pro">+ ${esc(x)}</div>`).join('')}${(d?.cons ?? []).map((x) => `<div class="con">− ${esc(x)}</div>`).join('')}
 ${row.eliminatedBy?.length ? `<div class="con">Descartada por: ${esc(row.eliminatedBy.join('; '))}</div>` : ''}</div>`;
 
@@ -120,7 +120,7 @@ ${hasResume ? `<iframe sandbox src="/jobs/${esc(id)}/files/resume.html"></iframe
         ? `<table>${answers
             .map(
               (a) =>
-                `<tr><td>${esc(a.question)}</td><td>${a.status === 'NEEDS_HUMAN' ? '<span class="human">NEEDS_HUMAN — responder manualmente</span>' : esc(a.answer)}</td></tr>`,
+                `<tr><td>${esc(a.question)}</td><td>${a.status === 'NEEDS_HUMAN' ? '<span class="human" title="NEEDS_HUMAN">Requer resposta humana — responda manualmente</span>' : esc(a.answer)}</td></tr>`,
             )
             .join('')}</table>`
         : '<span class="muted">—</span>'

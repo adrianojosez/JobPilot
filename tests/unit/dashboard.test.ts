@@ -40,8 +40,10 @@ describe('dashboard', () => {
     const res = await app.inject({ method: 'GET', url: '/' });
     expect(res.statusCode).toBe(200);
     expect(res.body).toContain('QUEUED_REVIEW');
-    expect(res.body).toMatch(/<small>QUEUED_REVIEW<\/small><b>1<\/b>/);
-    expect(res.body).toMatch(/<small>APPLIED<\/small><b>0<\/b>/);
+    expect(res.body).toMatch(/<small>Em revisão<\/small><b>1<\/b>/);
+    expect(res.body).toMatch(/<small>Aplicada<\/small><b>0<\/b>/);
+    expect(res.body).toContain('href="/?status=QUEUED_REVIEW"'); // valor do enum preservado na rota
+    expect(res.body).toContain('Pontuação');
     expect(res.body).toContain('82');
     expect(res.body).toContain('100% remoto');
     expect(res.body).toContain('salário não informado');
@@ -64,9 +66,12 @@ describe('dashboard', () => {
     expect(res.body).toContain(`/jobs/${job.id}/files/resume.html`);
     expect(res.body).toContain('COVER-LETTER-TEXTO');
     expect(res.body).toContain('MSG-RECRUTADOR');
-    expect(res.body).toContain('NEEDS_HUMAN');
+    expect(res.body).toContain('Requer resposta humana');
+    expect(res.body).toContain('title="NEEDS_HUMAN"');
     expect(res.body).toContain('Possui CNH categoria B.');
-    expect(res.body).toContain('SCORED → TAILORED');
+    expect(res.body).toContain('Pontuada → Currículo gerado');
+    expect(res.body).toContain('Situação:');
+    expect(res.body).toContain('PJ / Remoto');
     expect(res.body).toContain('Aprovar e disparar candidatura');
   });
 
