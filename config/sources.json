@@ -1,5 +1,7 @@
 {
-  "greenhouse": { "boards": ["gitlab"] },
-  "lever": { "companies": [] },
+  "greenhouse": {
+    "boards": ["gitlab", "remotecom", "vtex", "nubank", "gympass", "elastic", "cloudflare", "mozilla"]
+  },
+  "lever": { "companies": ["jobgether", "binance"] },
   "remotive": { "categories": ["software-dev"], "searches": [] }
 }
