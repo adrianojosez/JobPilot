@@ -13,14 +13,14 @@ afterEach(() => {
 });
 
 describe('GeminiLlmClient', () => {
-  it('pede JSON nativo, envia system/user e usa o modelo padrão gemini-flash-latest', async () => {
+  it('pede JSON nativo, envia system/user e usa o modelo padrão gemini-3.5-flash-lite', async () => {
     vi.stubEnv('GEMINI_MODEL', '');
     const { client, generateContent } = mockClient(async () => ({ text: '{"ok":true}' }));
     const llm = new GeminiLlmClient({ client });
     await expect(llm.complete({ system: 'SYS', user: 'USR' })).resolves.toBe('{"ok":true}');
     const arg = generateContent.mock.calls[0]![0];
     expect(arg.model).toBe(DEFAULT_GEMINI_MODEL);
-    expect(DEFAULT_GEMINI_MODEL).toBe('gemini-flash-latest');
+    expect(DEFAULT_GEMINI_MODEL).toBe('gemini-3.5-flash-lite');
     expect(arg.contents).toBe('USR');
     expect(arg.config.systemInstruction).toBe('SYS');
     expect(arg.config.responseMimeType).toBe('application/json');

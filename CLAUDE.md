@@ -9,7 +9,7 @@ Arquitetura e schemas detalhados: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - Playwright (executor e conectores que exigem navegador)
 - SQLite via `better-sqlite3` + Drizzle ORM (migrations versionadas)
 - Vitest (testes), Pino (logs estruturados JSON), ESLint + Prettier
-- LLM: **Google Gemini** (`@google/genai`, padrão `gemini-flash-latest`) atrás da interface `LlmClient` (`src/tailoring/llm-client.ts`). Anthropic continua disponível como provedor alternativo. Provedor escolhido por `LLM_PROVIDER` (`gemini` | `anthropic`) em `src/llm/index.ts`; novos provedores = nova classe que implementa `LlmClient`.
+- LLM: **Google Gemini** (`@google/genai`, padrão `gemini-3.5-flash-lite`) atrás da interface `LlmClient` (`src/tailoring/llm-client.ts`). Anthropic continua disponível como provedor alternativo. Provedor escolhido por `LLM_PROVIDER` (`gemini` | `anthropic`) em `src/llm/index.ts`; novos provedores = nova classe que implementa `LlmClient`.
 - Variáveis (`.env`): `GEMINI_API_KEY`, `GEMINI_MODEL` (opcional), `LLM_PROVIDER` (opcional), `ANTHROPIC_API_KEY` (só se usar Anthropic). O `.env` nunca é commitado.
 - Dashboard: Fastify + HTMX (ou CLI com `@clack/prompts`) — decidir na Fase 4
 

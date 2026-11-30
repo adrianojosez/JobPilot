@@ -112,8 +112,8 @@ describe('renderização', () => {
   });
 
   it('idiomas: Inglês (Intermediário) e tradução de rótulos em EN', () => {
-    expect(toMarkdown(doc)).toContain('Inglês (Intermediário)');
-    expect(toMarkdown(buildResumeDoc(profile, { ...goodResume, language: 'en' }))).toContain('English (Intermediate)');
+    expect(toMarkdown(doc)).toContain('Inglês (Intermediário (leitura e compreensão técnica))');
+    expect(toMarkdown(buildResumeDoc(profile, { ...goodResume, language: 'en' }))).toContain('English (Intermediate (technical reading and comprehension))');
   });
 
   it('trava aceita afirmar inglês intermediário citando o idioma do perfil, mas não fluência', () => {
@@ -140,11 +140,18 @@ describe('triagem', () => {
       workAuthorization: 'ANSWERED',
       availability: 'ANSWERED',
       driversLicense: 'ANSWERED',
-      salaryExpectation: 'NEEDS_HUMAN',
+      salaryExpectation: 'ANSWERED',
       noticePeriod: 'NEEDS_HUMAN',
       relocation: 'NEEDS_HUMAN',
     });
     expect(a.filter((x) => x.status === 'NEEDS_HUMAN').every((x) => x.answer === null)).toBe(true);
+    // visto / autorização fora do Brasil: SEMPRE humano; o fato do perfil vai só como nota
+    const visa = a.find((x) => x.sourceField === 'visaStatus');
+    const abroad = a.find((x) => x.sourceField === 'workAuthorizationAbroad');
+    expect(visa).toMatchObject({ status: 'NEEDS_HUMAN', answer: null });
+    expect(visa?.note).toContain('possui passaporte');
+    expect(abroad).toMatchObject({ status: 'NEEDS_HUMAN', answer: null });
+    expect(abroad?.note).toContain('Não confirmada');
     const withFact = answerScreening({ ...profile, screeningFacts: { noticePeriod: 'Imediato' } }, 'pt-BR');
     expect(withFact.find((x) => x.sourceField === 'noticePeriod')).toMatchObject({ status: 'ANSWERED', answer: 'Imediato' });
   });

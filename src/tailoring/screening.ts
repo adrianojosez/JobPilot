@@ -16,11 +16,28 @@ const QUESTIONS: { field: Field; q: Record<Language, string> }[] = [
  * Determinístico, sem LLM: responde só com `screeningFacts`.
  * Fato ausente => NEEDS_HUMAN (nunca chuta).
  */
+const HUMAN_ONLY: { field: Field; q: Record<Language, string> }[] = [
+  { field: 'visaStatus', q: { 'pt-BR': 'Precisa de visto/patrocínio?', en: 'Do you require visa sponsorship?' } },
+  {
+    field: 'workAuthorizationAbroad',
+    q: { 'pt-BR': 'Autorizado a trabalhar fora do Brasil?', en: 'Are you legally authorized to work outside Brazil?' },
+  },
+];
+
 export function answerScreening(profile: CandidateProfile, lang: Language): ScreeningAnswer[] {
-  return QUESTIONS.map(({ field, q }) => {
+  // Confirmação legal (visto/autorização no exterior): sempre humana, o fato vai só como nota.
+  const humanOnly = HUMAN_ONLY.map(({ field, q }): ScreeningAnswer => ({
+    question: q[lang],
+    answer: null,
+    status: 'NEEDS_HUMAN',
+    sourceField: field,
+    note: profile.screeningFacts[field],
+  }));
+  const regular = QUESTIONS.map(({ field, q }): ScreeningAnswer => {
     const v = profile.screeningFacts[field];
     return v
       ? { question: q[lang], answer: v, status: 'ANSWERED', sourceField: field }
       : { question: q[lang], answer: null, status: 'NEEDS_HUMAN', sourceField: field };
   });
+  return [...regular, ...humanOnly];
 }

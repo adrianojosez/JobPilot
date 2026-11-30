@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { applyFilters } from '../../src/scoring/filters';
 import { scoreJob } from '../../src/scoring/scorer';
+import { loadProfile } from '../../src/core/config';
 import { NOW, makeJob, testConfig, testProfile } from '../helpers';
 
 const profile = testProfile();
@@ -66,6 +67,27 @@ describe('filtros eliminatórios', () => {
       expect(applyFilters(makeJob({ salary: { max: 1000, currency: 'USD', period: 'month' } }), p)).toEqual([]);
       expect(applyFilters(makeJob(), p)).toEqual([]);
     });
+  });
+});
+
+describe('salário mínimo do perfil real (PJ 7.000 / CLT 4.000)', () => {
+  const real = loadProfile('data/profile.json');
+  it('descarta PJ abaixo de 7.000 e CLT abaixo de 4.000; aceita acima; ignora moeda diferente', () => {
+    const sal = (max: number, employmentType: 'PJ' | 'CLT', currency = 'BRL') =>
+      makeJob({ employmentType, salary: { max, currency, period: 'month' } });
+    expect(applyFilters(sal(6000, 'PJ'), real)).toContain('salário abaixo do mínimo');
+    expect(applyFilters(sal(8000, 'PJ'), real)).toEqual([]);
+    expect(applyFilters(sal(3500, 'CLT'), real)).toContain('salário abaixo do mínimo');
+    expect(applyFilters(sal(4500, 'CLT'), real)).toEqual([]);
+    expect(applyFilters(sal(2000, 'PJ', 'USD'), real)).toEqual([]);
+  });
+
+  it('híbrido preferido em localidade aceita pontua mais que presencial', () => {
+    const cfg = testConfig();
+    const hybrid = scoreJob(makeJob({ workMode: 'hybrid', location: 'Santos, SP' }), real, cfg, NOW);
+    const onsite = scoreJob(makeJob({ workMode: 'onsite', location: 'Santos, SP' }), real, cfg, NOW);
+    expect(hybrid.components.workMode).toBeGreaterThan(onsite.components.workMode!);
+    expect(hybrid.pros.join()).toContain('modalidade preferida');
   });
 });
 

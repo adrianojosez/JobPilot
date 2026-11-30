@@ -158,7 +158,7 @@ ${hasResume ? `<iframe sandbox src="/jobs/${esc(id)}/files/resume.html"></iframe
         ? `<table>${answers
             .map(
               (a) =>
-                `<tr><td>${esc(a.question)}</td><td>${a.status === 'NEEDS_HUMAN' ? '<span class="human" title="NEEDS_HUMAN">Requer resposta humana — responda manualmente</span>' : esc(a.answer)}</td></tr>`,
+                `<tr><td>${esc(a.question)}</td><td>${a.status === 'NEEDS_HUMAN' ? '<span class="human" title="NEEDS_HUMAN">Requer resposta humana — responda manualmente</span>' + (a.note ? ` <span class="muted">(perfil: ${esc(a.note)})</span>` : '') : esc(a.answer)}</td></tr>`,
             )
             .join('')}</table>`
         : '<span class="muted">—</span>'

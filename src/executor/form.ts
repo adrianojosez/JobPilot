@@ -63,6 +63,11 @@ export async function uploadResume(page: Page, selectors: string[], pdfPath: str
 const TOPICS: { re: RegExp; field: string }[] = [
   { re: /sal[aá]ri|salary|compensation|pretens/i, field: 'salaryExpectation' },
   { re: /notice|aviso pr[eé]vio|start date|data de in[ií]cio|quando pode come/i, field: 'noticePeriod' },
+  {
+    // Confirmação legal fora do Brasil / visto: SEMPRE humano (nunca marca "autorizado" sozinho)
+    re: /visa|sponsor|patrocin|work permit|permiss[aã]o de trabalho|outside (of )?(brazil|brasil)|fora do brasil|abroad|(authori[sz]ed|legally|right to work).*(united states|u.?s.?a?|uk|united kingdom|europe|eu|canada|portugal|germany|spain|mexico|argentina)/i,
+    field: 'workAuthorizationAbroad',
+  },
   { re: /authori[sz]|work permit|autoriza|legally|right to work/i, field: 'workAuthorization' },
   { re: /relocat|mudan[cç]a|mudar/i, field: 'relocation' },
   { re: /availab|disponibilidade/i, field: 'availability' },

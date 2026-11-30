@@ -36,4 +36,6 @@ export interface ScreeningAnswer {
   answer: string | null;
   status: 'ANSWERED' | 'NEEDS_HUMAN';
   sourceField?: string;
+  /** contexto só para o humano (ex.: o fato do perfil), nunca preenchido em formulários */
+  note?: string;
 }

@@ -31,6 +31,8 @@ export const CandidateProfile = z.object({
   }),
   preferences: z.object({
     workModes: z.array(WorkMode),
+    /** modalidades preferidas (subconjunto de workModes); afeta só a pontuação */
+    preferredWorkModes: z.array(WorkMode).default([]),
     employmentTypes: z.array(EmploymentType),
     targetSeniorities: z.array(Seniority),
     /** palavras-chave (minúsculas): o título da vaga precisa conter ao menos uma */
@@ -114,6 +116,10 @@ export const CandidateProfile = z.object({
     relocation: z.string().optional(),
     availability: z.string().optional(),
     driversLicense: z.string().optional(),
+    /** situação de visto/permissão: só referência humana, NUNCA preenchida automaticamente */
+    visaStatus: z.string().optional(),
+    /** autorização para trabalhar fora do Brasil: só referência humana */
+    workAuthorizationAbroad: z.string().optional(),
   }),
 });
 export type CandidateProfile = z.infer<typeof CandidateProfile>;

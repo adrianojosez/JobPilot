@@ -203,6 +203,35 @@ describe('executor — pausas obrigatórias (nunca envia)', () => {
     expect(r2.filled).toContain('resposta: Salary expectations');
   });
 
+  it('pergunta de visto/autorização fora do Brasil SEMPRE pausa, mesmo havendo fato no perfil', async () => {
+    const ctx = prepare({
+      answers: [
+        { question: 'v', answer: null, status: 'NEEDS_HUMAN', sourceField: 'workAuthorizationAbroad', note: 'Não confirmada' },
+        { question: 'a', answer: 'Autorizado no Brasil', status: 'ANSWERED', sourceField: 'workAuthorization' },
+      ],
+    });
+    const extra =
+      '<label for="v">Are you legally authorized to work in the United States?</label><input id="v" required>' +
+      '<label for="w">Do you require visa sponsorship?</label><input id="w" required>';
+    const { launcher, requests } = setup({ [`${LEVER_BASE}/apply`]: leverForm(extra) });
+    const r = await run(ctx, launcher, auto);
+    expect(r.outcome).toBe('PAUSED');
+    expect(r.blockers[0]!.detail).toMatch(/United States/);
+    expect(r.blockers[0]!.detail).toMatch(/visa sponsorship/);
+    expect(r.filled.some((f) => f.startsWith('resposta:'))).toBe(false);
+    expect(submitted(requests)).toBe(false);
+  });
+
+  it('pergunta genérica de autorização de trabalho continua usando o fato do Brasil', async () => {
+    const ctx = prepare({
+      answers: [{ question: 'a', answer: 'Autorizado no Brasil', status: 'ANSWERED', sourceField: 'workAuthorization' }],
+    });
+    const extra = '<label for="a">Are you authorized to work in this country?</label><input id="a" required>';
+    const { launcher } = setup({ [`${LEVER_BASE}/apply`]: leverForm(extra) });
+    const r = await run(ctx, launcher, { mode: 'SUGGEST_ONLY' });
+    expect(r.outcome).toBe('FILLED_AWAITING_HUMAN');
+  });
+
   it('campo obrigatório desconhecido nunca é chutado', async () => {
     const ctx = prepare({});
     const extra = '<label for="x">Why do you love llamas?</label><input id="x" required>';

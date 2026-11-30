@@ -45,7 +45,10 @@ function workModePart(job: JobPosting, profile: CandidateProfile): Part {
   }
   if (job.workMode === 'hybrid' || job.workMode === 'onsite') {
     return onsiteLocationOk(job, p)
-      ? { value: 0.7, pros: [`${job.workMode} em localidade aceita (${job.location})`] }
+      ? {
+          value: p.preferredWorkModes.includes(job.workMode) ? 1 : 0.7,
+          pros: [`${job.workMode} em localidade aceita (${job.location})${p.preferredWorkModes.includes(job.workMode) ? ' — modalidade preferida' : ''}`],
+        }
       : { value: 0, cons: [`${job.workMode} fora das localidades aceitas`] };
   }
   return { value: NEUTRAL, cons: ['modalidade não informada'] };

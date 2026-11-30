@@ -1,9 +1,9 @@
 import { GoogleGenAI } from '@google/genai';
 import type { LlmClient } from '../tailoring/llm-client';
 
-// 'gemini-2.5-flash' responde 404 ("no longer available to new users") em contas novas;
-// o alias "-latest" sempre aponta para um Flash disponível.
-export const DEFAULT_GEMINI_MODEL = 'gemini-flash-latest';
+// Verificado contra a API (SDK usa v1): 'gemini-2.5-flash' => 404 ("no longer available to new users")
+// e os aliases '*-latest' / '*-preview' => 404. Modelos GA como este respondem. Troque via GEMINI_MODEL.
+export const DEFAULT_GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 /** Subconjunto do SDK usado aqui (facilita mock nos testes). */
 export interface GeminiLike {

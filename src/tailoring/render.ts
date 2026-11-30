@@ -36,6 +36,7 @@ const LANG_NAMES: Record<string, Record<Language, string>> = {
 };
 
 const LEVEL_EN: Record<string, string> = {
+  'Intermediário (leitura e compreensão técnica)': 'Intermediate (technical reading and comprehension)',
   Nativo: 'Native', Básico: 'Basic', Intermediário: 'Intermediate', Avançado: 'Advanced', Fluente: 'Fluent',
 };
 
