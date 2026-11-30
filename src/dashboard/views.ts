@@ -14,7 +14,7 @@ export const STATUSES: JobStatus[] = [
   'NEW', 'SCORED', 'TAILORED', 'QUEUED_REVIEW', 'APPLIED', 'INTERVIEW', 'REJECTED', 'SKIPPED', 'FAILED',
 ];
 
-const CSS = `
+export const CSS = `
 *{box-sizing:border-box}body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f5f6f8;color:#1c1f26}
 header{background:#1c1f26;color:#fff;padding:10px 20px}header a{color:#fff;text-decoration:none;font-weight:600}
 main{padding:16px 20px;max-width:1500px;margin:auto}.funnel{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}

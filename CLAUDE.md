@@ -74,3 +74,8 @@ Arquitetura e schemas detalhados: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - `preferredWorkModes` é ordenado e define a prioridade na nota: 1º = 100%, 2º = 85%; fora da lista, remoto 100% e demais 70%.
 - A residência declarada (`basics.location`) não muda por aceitar vagas em outra cidade; a trava anti-alucinação rejeita textos que afirmem moradia, mudança ou disponibilidade de local não declaradas.
 - `npm run jobpilot -- rescore [--dry]` reavalia SCORED e vagas descartadas pelo pipeline com as regras atuais (não reabre vagas puladas manualmente).
+
+## Netlify (somente leitura)
+- Só o snapshot estático (`src/web/snapshot.ts` → `dist-web/`) é publicado, atrás de Basic Auth (`netlify/edge-functions/auth.ts`, falha fechada). Veja `docs/NETLIFY.md`.
+- Snapshot NUNCA inclui perfil, contato, currículos, respostas, banco, `.env` nem caminhos locais; sem JS/HTMX/ações. Qualquer campo novo no snapshot exige teste em `tests/unit/web.test.ts`.
+- Chaves de API e `data/profile.json` nunca vão para o Netlify nem para o repositório.

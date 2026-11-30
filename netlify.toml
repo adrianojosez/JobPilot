@@ -1,0 +1,29 @@
+# JobPilot no Netlify = SNAPSHOT ESTÁTICO SOMENTE LEITURA, protegido por senha (Edge Function).
+# O dashboard completo, o SQLite, o Playwright e as chaves de API ficam LOCAIS. Veja docs/NETLIFY.md.
+#
+# Os dados NÃO estão no repositório: publique o snapshot gerado localmente com
+#   npm run jobpilot -- export-web && npx netlify deploy --prod --dir dist-web
+# Em deploys via Git o build abaixo só gera uma página "sem snapshot".
+
+[build]
+  command = "node scripts/build-placeholder.mjs"
+  publish = "dist-web"
+
+[build.environment]
+  NODE_VERSION = "22"
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD = "1"
+
+[[edge_functions]]
+  function = "auth"
+  path = "/*"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "private, no-store"
+    Content-Security-Policy = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"

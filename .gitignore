@@ -7,3 +7,10 @@ data/*.db-*
 output/
 playwright/.auth/
 *.log
+.env.*
+!.env.example
+dist-web/
+.netlify/
+resposta*.json
+prompt*.txt
+data/backup*

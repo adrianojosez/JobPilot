@@ -26,6 +26,25 @@ async function main() {
     } finally {
       tracker.close();
     }
+  } else if (cmd === 'export-web') {
+    const { buildSnapshot } = await import('./web/snapshot');
+    const { mkdirSync, rmSync, writeFileSync } = await import('node:fs');
+    const { dirname, join } = await import('node:path');
+    const out = process.argv[3] ?? 'dist-web';
+    const tracker = Tracker.open(config.dbPath);
+    try {
+      const files = buildSnapshot(tracker);
+      rmSync(join(out, 'jobs'), { recursive: true, force: true });
+      for (const [rel, content] of files) {
+        const p = join(out, rel);
+        mkdirSync(dirname(p), { recursive: true });
+        writeFileSync(p, content, 'utf8');
+      }
+      console.log(`Snapshot somente leitura: ${files.size} arquivos em ${out}/ (sem perfil, currículos, respostas ou banco).`);
+      console.log(`Publicar: npx netlify deploy --prod --dir ${out}`);
+    } finally {
+      tracker.close();
+    }
   } else if (cmd === 'rescore') {
     const { rescore } = await import('./pipeline/rescore');
     const tracker = Tracker.open(config.dbPath);
@@ -107,7 +126,7 @@ async function main() {
     console.table(tracker.countByStatus());
     tracker.close();
   } else {
-    console.log('uso: npm run jobpilot -- <run|rescore [--dry]|tailor [n]|dashboard|list|export-prompt <jobId>|import-tailored <jobId> <arquivo.json>>   (modo atual: ' + config.mode + ')');
+    console.log('uso: npm run jobpilot -- <run|rescore [--dry]|export-web [dir]|tailor [n]|dashboard|list|export-prompt <jobId>|import-tailored <jobId> <arquivo.json>>   (modo atual: ' + config.mode + ')');
   }
 }
 

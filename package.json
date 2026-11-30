@@ -9,8 +9,9 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src tests",
-    "jobpilot": "tsx src/cli.ts"
+    "lint": "eslint src tests netlify scripts",
+    "jobpilot": "tsx src/cli.ts",
+    "export:web": "tsx src/cli.ts export-web"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.14.0",

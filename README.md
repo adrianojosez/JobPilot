@@ -50,3 +50,11 @@ perfil com IDs — sem e-mail, telefone ou links. No dashboard há o botão equi
 ```bash
 npm test && npm run typecheck && npm run lint
 ```
+
+## Versão web (Netlify, somente leitura)
+O dashboard completo, o banco, o Playwright e as chaves ficam locais. No Netlify vai só um **snapshot estático
+protegido por senha** (`SITE_USER` / `SITE_PASSWORD`), sem currículos, contatos nem respostas:
+```bash
+npm run jobpilot -- export-web && npx netlify deploy --prod --dir dist-web
+```
+Detalhes, limitações e variáveis de ambiente: [docs/NETLIFY.md](docs/NETLIFY.md).
