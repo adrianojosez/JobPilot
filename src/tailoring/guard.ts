@@ -45,6 +45,8 @@ const SENSITIVE = [
   /\b(mestrado|master'?s|mba|phd|doutorado)\b/i,
   /\b(led|lead|liderou|lideran[cç]a|liderando|managed|gerenciou|mentored|mentorou|head of)\b/i,
   /\b(milh[oõ]es|millions?|thousands?|milhares)\b/i,
+  // residência / mudança / disponibilidade de local: só passa se a fonte citada afirmar literalmente
+  /\b(moro|resido|residente|reside|mora em|based in|living in|live in|lives in|located in|relocat\w*|mudan[cç]a|me mudar|dispon[ií]vel para (mudan|trabalho presencial|atuar presencial))/i,
 ];
 
 export interface GuardItem {

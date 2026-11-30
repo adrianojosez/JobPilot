@@ -26,6 +26,19 @@ async function main() {
     } finally {
       tracker.close();
     }
+  } else if (cmd === 'rescore') {
+    const { rescore } = await import('./pipeline/rescore');
+    const tracker = Tracker.open(config.dbPath);
+    try {
+      const apply = !process.argv.includes('--dry');
+      const r = rescore({ tracker, profile: loadProfile(), config, apply });
+      console.log(`${apply ? 'Aplicado' : 'Simulação (--dry)'}: ${r.evaluated} vagas reavaliadas, ${r.changes.length} mudanças.`);
+      for (const c of r.changes) {
+        console.log(`${c.kind.padEnd(6)} [${c.id.slice(0, 8)}] ${String(c.from ?? '—').padStart(3)} → ${String(c.to ?? '—').padStart(3)}  ${c.company} — ${c.title} (${c.workMode}; ${c.location ?? 'sem local'})${c.reason ? ` | ${c.reason}` : ''}`);
+      }
+    } finally {
+      tracker.close();
+    }
   } else if (cmd === 'tailor') {
     const { createLlmClient } = await import('./llm');
     const { tailorScored } = await import('./pipeline/tailor-step');
@@ -94,7 +107,7 @@ async function main() {
     console.table(tracker.countByStatus());
     tracker.close();
   } else {
-    console.log('uso: npm run jobpilot -- <run|tailor [n]|dashboard|list|export-prompt <jobId>|import-tailored <jobId> <arquivo.json>>   (modo atual: ' + config.mode + ')');
+    console.log('uso: npm run jobpilot -- <run|rescore [--dry]|tailor [n]|dashboard|list|export-prompt <jobId>|import-tailored <jobId> <arquivo.json>>   (modo atual: ' + config.mode + ')');
   }
 }
 

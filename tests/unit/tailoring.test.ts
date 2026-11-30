@@ -66,6 +66,15 @@ describe('trava anti-alucinação', () => {
     expect(check('Liderou a equipe de front-end.', ['exp-3-b2']).passed).toBe(false);
   });
 
+  it('rejeita afirmar residência, mudança ou disponibilidade de local não declaradas', () => {
+    expect(check('Based in São Paulo.', ['sum-1']).passed).toBe(false);
+    expect(check('Moro em São Paulo capital.', ['sum-1']).passed).toBe(false);
+    expect(check('Available to relocate to São Paulo.', ['sum-1']).passed).toBe(false);
+    expect(check('Estou disponível para mudança para São Paulo.', ['sum-1']).passed).toBe(false);
+    // citar a cidade da VAGA, sem afirmar residência, continua permitido
+    expect(check('I am applying for the São Paulo opening.', ['sum-1']).passed).toBe(true);
+  });
+
   it('rejeita frase sem fontes, com fonte inexistente ou com placeholder', () => {
     expect(check('Desenvolvedor web.', []).violations.join()).toContain('sem sourceIds');
     expect(check('Desenvolvedor web.', ['exp-99']).violations.join()).toContain('inexistentes');

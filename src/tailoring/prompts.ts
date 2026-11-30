@@ -8,6 +8,7 @@ const RULES = `REGRAS INEGOCIÁVEIS:
 - Você pode reordenar, selecionar, destacar e reescrever a linguagem para refletir a vaga, sem mudar o fato.
 - Cada frase deve trazer "sourceIds": ids do PERFIL (summaryFacts, experiência, bullets, projetos, skills, formação) que sustentam EXATAMENTE aquela frase.
 - Não cite tecnologia, número, percentual, idioma ou certificação que não esteja nas fontes citadas naquela frase.
+- Não declare onde o candidato mora, disponibilidade de mudança, disponibilidade presencial/híbrida nem autorizações de trabalho; a cidade da vaga pode ser citada apenas como local DA VAGA.
 - Não mencione tecnologias da vaga que o perfil não tenha. Se a vaga pede algo ausente, simplesmente não fale disso.
 - Responda SOMENTE com um objeto JSON válido, sem texto extra.`;
 

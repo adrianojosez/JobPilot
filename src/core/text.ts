@@ -55,3 +55,26 @@ export function detectLanguage(text: string): 'pt-BR' | 'en' | 'unknown' {
   if (pt + en < 5) return 'unknown';
   return pt > en ? 'pt-BR' : 'en';
 }
+
+const LOCATION_FILLER =
+  /\b(state of sao paulo|estado de sao paulo|remote|remoto|hybrid|hibrido|onsite|on site|presencial|brazil|brasil|sp)\b/g;
+const NOT_THE_CITY = /\b(state|estado|interior|metropolitan|metropolitana|regiao|region|grande|greater)\b/;
+
+/**
+ * A cidade da vaga é uma das `cities`? Compara pelo PRIMEIRO trecho do local, sem ruído
+ * ("Remote", "Brazil", "SP"). Evita falso positivo de estado/região:
+ * "Campinas, São Paulo" NÃO casa com "São Paulo"; "São Paulo, SP" casa.
+ */
+export function locationMatchesCity(location: string | undefined, cities: string[]): boolean {
+  if (!location) return false;
+  const segments = location
+    .split(/[,;|/()\u2013\u2014-]+/)
+    .map((s) => normalizeKey(s).replace(LOCATION_FILLER, ' ').replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+  const head = segments[0];
+  if (!head || NOT_THE_CITY.test(head)) return false;
+  return cities.some((c) => {
+    const key = normalizeKey(c);
+    return !!key && (head === key || head.startsWith(`${key} `));
+  });
+}

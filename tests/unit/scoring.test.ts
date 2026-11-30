@@ -28,8 +28,9 @@ describe('filtros eliminatórios', () => {
     expect(applyFilters(makeJob({ location: 'Remote' }), profile)).toEqual([]);
   });
 
-  it('híbrido/presencial só na Baixada Santista', () => {
-    expect(applyFilters(makeJob({ workMode: 'hybrid', location: 'São Paulo, SP' }), profile).join()).toContain('fora das localidades');
+  it('híbrido/presencial só em São Paulo capital e Baixada Santista', () => {
+    expect(applyFilters(makeJob({ workMode: 'hybrid', location: 'Recife, PE' }), profile).join()).toContain('fora das localidades');
+    expect(applyFilters(makeJob({ workMode: 'hybrid', location: 'São Paulo, SP' }), profile)).toEqual([]);
     expect(applyFilters(makeJob({ workMode: 'hybrid', location: 'Santos, SP' }), profile)).toEqual([]);
     expect(applyFilters(makeJob({ workMode: 'onsite', location: 'São Vicente' }), profile)).toEqual([]);
   });
@@ -88,6 +89,53 @@ describe('salário mínimo do perfil real (PJ 7.000 / CLT 4.000)', () => {
     const onsite = scoreJob(makeJob({ workMode: 'onsite', location: 'Santos, SP' }), real, cfg, NOW);
     expect(hybrid.components.workMode).toBeGreaterThan(onsite.components.workMode!);
     expect(hybrid.pros.join()).toContain('modalidade preferida');
+  });
+});
+
+describe('São Paulo (capital) e Baixada Santista', () => {
+  const real = loadProfile('data/profile.json');
+  const cfg = testConfig();
+  const at = (workMode: 'remote' | 'hybrid' | 'onsite', location: string) =>
+    makeJob({ workMode, location, employmentType: 'PJ' });
+
+  it('aceita híbrido e presencial em São Paulo capital em vários formatos de local', () => {
+    for (const loc of ['São Paulo, SP', 'Sao Paulo', 'São Paulo, Sao Paulo, Brazil', 'Brazil (São Paulo - Hybrid)', 'São Paulo - SP, Brasil', 'Hybrid | São Paulo']) {
+      expect(applyFilters(at('hybrid', loc), real), loc).toEqual([]);
+      expect(applyFilters(at('onsite', loc), real), loc).toEqual([]);
+    }
+  });
+
+  it('NÃO confunde cidades do interior/estado/região com a capital', () => {
+    for (const loc of ['Campinas, São Paulo, Brazil', 'Ribeirão Preto, SP', 'State of São Paulo', 'Região Metropolitana de São Paulo', 'Greater São Paulo Area', 'Rio de Janeiro, Brazil']) {
+      expect(applyFilters(at('hybrid', loc), real).join(), loc).toContain('fora das localidades');
+    }
+  });
+
+  it('continua aceitando a Baixada Santista (Santos, São Vicente)', () => {
+    for (const loc of ['Santos, SP', 'São Vicente', 'Baixada Santista, Brazil']) {
+      expect(applyFilters(at('hybrid', loc), real), loc).toEqual([]);
+    }
+  });
+
+  it('remoto sediado em São Paulo não é mais descartado por "região não elegível"', () => {
+    expect(applyFilters(at('remote', 'São Paulo, SP'), real)).toEqual([]);
+    expect(applyFilters(at('remote', 'Remote - São Paulo'), real)).toEqual([]);
+    // restrições a outros países seguem descartadas
+    expect(applyFilters(at('remote', 'Remote, Spain'), real).join()).toContain('região não elegível');
+  });
+
+  it('prioridade de pontuação: remoto > híbrido > presencial (SP e Baixada iguais)', () => {
+    const w = (j: ReturnType<typeof makeJob>) => scoreJob(j, real, cfg, NOW).components.workMode!;
+    const remote = w(at('remote', 'Brazil'));
+    const hybridSP = w(at('hybrid', 'São Paulo, SP'));
+    const hybridBS = w(at('hybrid', 'Santos, SP'));
+    const onsiteSP = w(at('onsite', 'São Paulo, SP'));
+    expect(remote).toBe(15);
+    expect(hybridSP).toBeCloseTo(12.8, 1);
+    expect(hybridBS).toBe(hybridSP);
+    expect(onsiteSP).toBeCloseTo(10.5, 1);
+    expect(remote).toBeGreaterThan(hybridSP);
+    expect(hybridSP).toBeGreaterThan(onsiteSP);
   });
 });
 

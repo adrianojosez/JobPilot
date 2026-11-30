@@ -16,7 +16,9 @@ describe('data/profile.json', () => {
       { amount: 7000, currency: 'BRL', period: 'month', employmentType: 'PJ' },
       { amount: 4000, currency: 'BRL', period: 'month', employmentType: 'CLT' },
     ]);
-    expect(p.preferences.preferredWorkModes).toEqual(['hybrid', 'remote']);
+    expect(p.preferences.preferredWorkModes).toEqual(['remote', 'hybrid']); // ordem = prioridade
+    expect(p.preferences.onsiteLocations).toEqual(expect.arrayContaining(['São Paulo', 'Santos', 'São Vicente']));
+    expect(p.basics.location).toBe('São Vicente, SP'); // residência não muda
     expect(p.languages.find((l) => l.name === 'Inglês')?.level).toContain('leitura e compreensão técnica');
     expect(p.screeningFacts.workAuthorizationAbroad).toContain('Não confirmada');
     // fatos já validados continuam intactos e com os mesmos ids

@@ -36,17 +36,23 @@ function stackPart(job: JobPosting, profile: CandidateProfile): Part {
   };
 }
 
+/** Preferência ordenada: 1º = 1,0; cada posição seguinte perde 0,15. Fora da lista: remoto 1,0, demais 0,7. */
+const modeValue = (mode: string, preferred: string[]) => {
+  const i = preferred.indexOf(mode);
+  return i >= 0 ? 1 - 0.15 * i : mode === 'remote' ? 1 : 0.7;
+};
+
 function workModePart(job: JobPosting, profile: CandidateProfile): Part {
   const p = profile.preferences;
   if (job.workMode === 'remote') {
     const eligible = remoteRegionEligible(job.location, p);
     if (eligible === false) return { value: 0, cons: [`remoto restrito a: ${job.location}`] };
-    return { value: 1, pros: ['100% remoto'], cons: eligible === 'unknown' ? ['região de contratação não informada'] : [] };
+    return { value: modeValue('remote', p.preferredWorkModes), pros: ['100% remoto'], cons: eligible === 'unknown' ? ['região de contratação não informada'] : [] };
   }
   if (job.workMode === 'hybrid' || job.workMode === 'onsite') {
     return onsiteLocationOk(job, p)
       ? {
-          value: p.preferredWorkModes.includes(job.workMode) ? 1 : 0.7,
+          value: modeValue(job.workMode, p.preferredWorkModes),
           pros: [`${job.workMode} em localidade aceita (${job.location})${p.preferredWorkModes.includes(job.workMode) ? ' — modalidade preferida' : ''}`],
         }
       : { value: 0, cons: [`${job.workMode} fora das localidades aceitas`] };

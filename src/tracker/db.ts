@@ -150,6 +150,18 @@ export class Tracker {
       .run();
   }
 
+  /** Atualiza a nota sem mudar o estado (reavaliação), com evento de auditoria. */
+  updateScore(jobId: string, score: ScoreBreakdown, reason: string, now = new Date()): void {
+    const row = this.get(jobId);
+    if (!row) throw new Error(`vaga inexistente: ${jobId}`);
+    this.db
+      .update(jobs)
+      .set({ score: score.score, scoreDetail: score, updatedAt: now.toISOString() })
+      .where(eq(jobs.id, jobId))
+      .run();
+    this.note(jobId, `${reason}: nota ${row.score ?? '—'} → ${score.score}`, { now });
+  }
+
   get(jobId: string): JobRow | undefined {
     return this.db.select().from(jobs).where(eq(jobs.id, jobId)).get();
   }

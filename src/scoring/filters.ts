@@ -1,5 +1,5 @@
 import { canonicalTech } from '../core/tech';
-import { normalizeKey } from '../core/text';
+import { locationMatchesCity, normalizeKey } from '../core/text';
 import type { CandidateProfile, Money } from '../schemas/candidate-profile';
 import type { JobPosting } from '../schemas/job-posting';
 
@@ -18,11 +18,15 @@ export function remoteRegionEligible(location: string | undefined, prefs: Prefs)
   if (!location) return 'unknown';
   const stripped = normalizeKey(location).replace(/\b(remote|remoto|home office|work from home|anywhere)\b/g, '').trim();
   if (!stripped) return true;
-  return includesAny(location, [...prefs.remoteRegionsOk, 'worldwide', 'anywhere', 'global']);
+  // Remoto sediado numa cidade brasileira aceita (ex.: "São Paulo, SP") também é elegível.
+  return (
+    includesAny(location, [...prefs.remoteRegionsOk, 'worldwide', 'anywhere', 'global']) ||
+    locationMatchesCity(location, prefs.onsiteLocations)
+  );
 }
 
 export function onsiteLocationOk(job: JobPosting, prefs: Prefs): boolean {
-  return includesAny(job.location ?? '', prefs.onsiteLocations);
+  return locationMatchesCity(job.location, prefs.onsiteLocations);
 }
 
 /** Compara a vaga com o mínimo do perfil. `undefined` = não comparável (moeda/dados ausentes). */

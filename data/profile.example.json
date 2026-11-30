@@ -93,7 +93,8 @@
       "Baixada Santista",
       "Guarujá",
       "Praia Grande",
-      "Cubatão"
+      "Cubatão",
+      "São Paulo"
     ],
     "remoteRegionsOk": [
       "Brazil",
@@ -112,8 +113,8 @@
       "en"
     ],
     "preferredWorkModes": [
-      "hybrid",
-      "remote"
+      "remote",
+      "hybrid"
     ]
   },
   "experience": [

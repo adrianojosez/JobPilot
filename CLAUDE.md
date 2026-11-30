@@ -68,3 +68,9 @@ Arquitetura e schemas detalhados: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
    - Política de envio em `src/executor/policy.ts`: envio final só com `AUTO_APPLY` + allowlist (`config/approvals.json`) + aprovação humana. Caso contrário preenche e para.
    - CAPTCHA, login ou pergunta obrigatória sem resposta (`NEEDS_HUMAN`) => pausa, notifica e registra em `job_events`. Nunca chuta resposta.
    - Dashboard só em 127.0.0.1; POSTs exigem header HTMX (anti-CSRF); arquivos servidos por whitelist.
+
+## Localidades e modalidade (perfil)
+- Remoto sempre aceito. Híbrido/presencial só em `preferences.onsiteLocations` (hoje: Baixada Santista e São Paulo capital). O casamento é por CIDADE (`locationMatchesCity`): "Campinas, São Paulo" ou "Região Metropolitana" NÃO casam com "São Paulo".
+- `preferredWorkModes` é ordenado e define a prioridade na nota: 1º = 100%, 2º = 85%; fora da lista, remoto 100% e demais 70%.
+- A residência declarada (`basics.location`) não muda por aceitar vagas em outra cidade; a trava anti-alucinação rejeita textos que afirmem moradia, mudança ou disponibilidade de local não declaradas.
+- `npm run jobpilot -- rescore [--dry]` reavalia SCORED e vagas descartadas pelo pipeline com as regras atuais (não reabre vagas puladas manualmente).
