@@ -133,6 +133,23 @@ export class Tracker {
     })();
   }
 
+  /** Evento de auditoria sem mudança de estado (ex.: executor pausado por CAPTCHA). */
+  note(jobId: string, reason: string, opts: { runId?: string; now?: Date } = {}): void {
+    const row = this.get(jobId);
+    if (!row) throw new Error(`vaga inexistente: ${jobId}`);
+    this.db
+      .insert(jobEvents)
+      .values({
+        jobId,
+        fromStatus: row.status,
+        toStatus: row.status,
+        reason,
+        runId: opts.runId,
+        ts: (opts.now ?? new Date()).toISOString(),
+      })
+      .run();
+  }
+
   get(jobId: string): JobRow | undefined {
     return this.db.select().from(jobs).where(eq(jobs.id, jobId)).get();
   }

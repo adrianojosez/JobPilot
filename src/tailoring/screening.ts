@@ -9,6 +9,7 @@ const QUESTIONS: { field: Field; q: Record<Language, string> }[] = [
   { field: 'workAuthorization', q: { 'pt-BR': 'Possui autorização de trabalho?', en: 'Are you authorized to work?' } },
   { field: 'relocation', q: { 'pt-BR': 'Tem disponibilidade para mudança?', en: 'Are you open to relocation?' } },
   { field: 'availability', q: { 'pt-BR': 'Qual sua disponibilidade?', en: 'What is your availability?' } },
+  { field: 'driversLicense', q: { 'pt-BR': 'Possui CNH?', en: "Do you have a driver's license?" } },
 ];
 
 /**

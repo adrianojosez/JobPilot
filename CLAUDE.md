@@ -62,4 +62,7 @@ Arquitetura e schemas detalhados: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 1. CLAUDE.md + stack + árvore + schemas (este documento) ✅
 2. Init, `data/profile.json` template, ingestão + scoring com testes ✅
 3. Gerador de currículo/cover letter ATS-friendly + trava anti-alucinação ✅ (`npm run jobpilot -- tailor [n]`, requer `ANTHROPIC_API_KEY` e `npx playwright install chromium` p/ PDF)
-4. Executor Playwright + CLI/dashboard de revisão e aprovação
+4. Executor Playwright + dashboard de revisão e aprovação ✅ (`npm run jobpilot -- dashboard` → http://localhost:3000)
+   - Política de envio em `src/executor/policy.ts`: envio final só com `AUTO_APPLY` + allowlist (`config/approvals.json`) + aprovação humana. Caso contrário preenche e para.
+   - CAPTCHA, login ou pergunta obrigatória sem resposta (`NEEDS_HUMAN`) => pausa, notifica e registra em `job_events`. Nunca chuta resposta.
+   - Dashboard só em 127.0.0.1; POSTs exigem header HTMX (anti-CSRF); arquivos servidos por whitelist.

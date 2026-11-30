@@ -38,6 +38,24 @@ async function main() {
     } finally {
       tracker.close();
     }
+  } else if (cmd === 'dashboard') {
+    const { buildDashboard, MemoryNotifier } = await import('./dashboard/server');
+    const { applyToJob, consoleNotifier } = await import('./executor/runner');
+    const { loadApprovals } = await import('./core/config');
+    const tracker = Tracker.open(config.dbPath);
+    const profile = loadProfile();
+    const notifier = new MemoryNotifier(consoleNotifier(logger));
+    const approvals = loadApprovals();
+    const app = buildDashboard({
+      tracker,
+      logger,
+      notifier,
+      apply: (jobId) =>
+        applyToJob(jobId, { tracker, profile, mode: config.mode, approvals, logger, notifier }),
+    });
+    const port = Number(process.env.PORT) || 3000;
+    await app.listen({ port, host: '127.0.0.1' });
+    console.log(`Dashboard: http://localhost:${port}  (modo ${config.mode})`);
   } else if (cmd === 'list') {
     const tracker = Tracker.open(config.dbPath);
     for (const r of tracker.list(['SCORED', 'QUEUED_REVIEW'])) {
@@ -46,7 +64,7 @@ async function main() {
     console.table(tracker.countByStatus());
     tracker.close();
   } else {
-    console.log('uso: npm run jobpilot -- <run|tailor [n]|list>   (modo atual: ' + config.mode + ')');
+    console.log('uso: npm run jobpilot -- <run|tailor [n]|dashboard|list>   (modo atual: ' + config.mode + ')');
   }
 }
 

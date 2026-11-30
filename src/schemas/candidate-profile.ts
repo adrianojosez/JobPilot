@@ -113,6 +113,7 @@ export const CandidateProfile = z.object({
     salaryExpectation: z.string().optional(),
     relocation: z.string().optional(),
     availability: z.string().optional(),
+    driversLicense: z.string().optional(),
   }),
 });
 export type CandidateProfile = z.infer<typeof CandidateProfile>;

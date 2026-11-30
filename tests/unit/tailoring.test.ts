@@ -114,7 +114,16 @@ describe('renderização', () => {
 describe('triagem', () => {
   it('só responde com fatos do perfil; ausente => NEEDS_HUMAN', () => {
     const a = answerScreening(profile, 'en');
-    expect(a.every((x) => x.status === 'NEEDS_HUMAN' && x.answer === null)).toBe(true);
+    const status = Object.fromEntries(a.map((x) => [x.sourceField, x.status]));
+    expect(status).toMatchObject({
+      workAuthorization: 'ANSWERED',
+      availability: 'ANSWERED',
+      driversLicense: 'ANSWERED',
+      salaryExpectation: 'NEEDS_HUMAN',
+      noticePeriod: 'NEEDS_HUMAN',
+      relocation: 'NEEDS_HUMAN',
+    });
+    expect(a.filter((x) => x.status === 'NEEDS_HUMAN').every((x) => x.answer === null)).toBe(true);
     const withFact = answerScreening({ ...profile, screeningFacts: { noticePeriod: 'Imediato' } }, 'pt-BR');
     expect(withFact.find((x) => x.sourceField === 'noticePeriod')).toMatchObject({ status: 'ANSWERED', answer: 'Imediato' });
   });

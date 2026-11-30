@@ -65,6 +65,21 @@ export function loadSources(path = 'config/sources.json'): SourcesConfig {
   return SourcesConfig.parse(readJson(path));
 }
 
+export const Approvals = z.object({
+  autoApplyPlatforms: z.array(z.string()).default([]),
+  autoApplyCompanies: z.array(z.string()).default([]),
+});
+export type Approvals = z.infer<typeof Approvals>;
+
+/** Qualquer erro/ausência => allowlist vazia (nada é auto-aplicado). */
+export function loadApprovals(path = 'config/approvals.json'): Approvals {
+  try {
+    return Approvals.parse(readJson(path));
+  } catch {
+    return { autoApplyPlatforms: [], autoApplyCompanies: [] };
+  }
+}
+
 export function findPlaceholders(value: unknown, path = '$'): string[] {
   if (typeof value === 'string') return /\[PREENCHER/i.test(value) ? [path] : [];
   if (Array.isArray(value)) return value.flatMap((v, i) => findPlaceholders(v, `${path}[${i}]`));
