@@ -96,9 +96,30 @@ describe('renderização', () => {
     expect(md).not.toContain('PREENCHER');
   });
 
+  it('inclui o contato do perfil no cabeçalho', () => {
+    const md = toMarkdown(doc);
+    expect(md).toContain('adrianojose.dev@gmail.com');
+    expect(md).toContain('+55 13 98124-2306');
+    expect(md).toContain('linkedin.com/in/adrianojosez');
+    expect(doc.warnings.join()).not.toMatch(/E-mail ausente/);
+  });
+
   it('avisa sobre contato ausente e não inventa', () => {
-    expect(doc.warnings.join()).toMatch(/E-mail ausente/);
-    expect(toMarkdown(doc)).not.toContain('@');
+    const bare = { ...profile, basics: { ...profile.basics, email: undefined, phone: undefined } };
+    const d = buildResumeDoc(bare, goodResume);
+    expect(d.warnings.join()).toMatch(/E-mail ausente/);
+    expect(toMarkdown(d)).not.toContain('@');
+  });
+
+  it('idiomas: Inglês (Intermediário) e tradução de rótulos em EN', () => {
+    expect(toMarkdown(doc)).toContain('Inglês (Intermediário)');
+    expect(toMarkdown(buildResumeDoc(profile, { ...goodResume, language: 'en' }))).toContain('English (Intermediate)');
+  });
+
+  it('trava aceita afirmar inglês intermediário citando o idioma do perfil, mas não fluência', () => {
+    expect(check('Inglês intermediário.', ['lang-2']).passed).toBe(true);
+    expect(check('English: intermediate level.', ['lang-2']).passed).toBe(true);
+    expect(check('Inglês fluente.', ['lang-2']).passed).toBe(false);
   });
 
   it('gera HTML de coluna única escapado e traduz rótulos em EN', () => {

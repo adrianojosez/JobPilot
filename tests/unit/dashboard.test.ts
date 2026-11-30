@@ -137,6 +137,24 @@ describe('dashboard', () => {
     expect(apply).not.toHaveBeenCalled();
   });
 
+  it('exporta o prompt manual (só com perfil carregado), sem vazar contato', async () => {
+    const { loadProfile } = await import('../../src/core/config');
+    const { tracker, job, apply } = setup();
+    const app = buildDashboard({
+      tracker, logger: silentLogger, notifier: new MemoryNotifier(), apply, profile: loadProfile('data/profile.json'),
+    });
+    const page = await app.inject({ method: 'GET', url: `/jobs/${job.id}` });
+    expect(page.body).toContain(`/jobs/${job.id}/prompt`);
+    const res = await app.inject({ method: 'GET', url: `/jobs/${job.id}/prompt` });
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toContain('REGRAS INEGOCIÁVEIS');
+    expect(res.body).toContain('exp-3-b2');
+    expect(res.body).not.toContain('adrianojose.dev@gmail.com');
+    expect(res.body).toContain('import-tailored');
+    const off = setup();
+    expect((await off.app.inject({ method: 'GET', url: `/jobs/${off.job.id}/prompt` })).statusCode).toBe(404);
+  });
+
   it('serve o htmx localmente (sem CDN)', async () => {
     const { app } = setup();
     const res = await app.inject({ method: 'GET', url: '/static/htmx.min.js' });

@@ -78,19 +78,49 @@ export async function tailorJob(opts: {
     guard: (c) => guardCoverLetter(c, profile),
   });
 
-  const screening = answerScreening(profile, language);
-  const result: TailorResult = {
-    ok: !!resume.value && !!cover.value,
-    language,
-    files: {},
+  if (!resume.value || !cover.value) {
+    return {
+      ok: false,
+      language,
+      files: {},
+      guard: { resume: resume.report, cover: cover.report },
+      attempts: { resume: resume.attempts, cover: cover.attempts },
+      warnings: [],
+      screening: answerScreening(profile, language),
+    };
+  }
+  return writeArtifacts({
+    job, profile, language, resume: resume.value, cover: cover.value,
     guard: { resume: resume.report, cover: cover.report },
     attempts: { resume: resume.attempts, cover: cover.attempts },
+    outRoot, pdf,
+  });
+}
+
+/** Grava todos os documentos (só chamar com resume e cover já aprovados pela trava). */
+export async function writeArtifacts(opts: {
+  job: JobPosting;
+  profile: CandidateProfile;
+  language: Language;
+  resume: TailoredResume;
+  cover: CoverLetter;
+  guard: { resume: GuardReport; cover: GuardReport };
+  attempts: { resume: number; cover: number };
+  outRoot?: string;
+  pdf?: boolean;
+}): Promise<TailorResult> {
+  const { job, profile, language, resume, cover, outRoot = 'output', pdf = true } = opts;
+  const screening = answerScreening(profile, language);
+  const result: TailorResult = {
+    ok: true,
+    language,
+    files: {},
+    guard: opts.guard,
+    attempts: opts.attempts,
     warnings: [],
     screening,
   };
-  if (!resume.value || !cover.value) return result;
-
-  const doc = buildResumeDoc(profile, { ...resume.value, language });
+  const doc = buildResumeDoc(profile, { ...resume, language });
   result.warnings = doc.warnings;
   const dir = join(outRoot, job.id);
   mkdirSync(dir, { recursive: true });
@@ -100,8 +130,8 @@ export async function tailorJob(opts: {
     result.files[name] = join(dir, name);
   };
   put('resume.md', toMarkdown(doc));
-  put('cover.md', coverLetterToMarkdown(profile, cover.value));
-  put('recruiter-message.md', cover.value.recruiterMessage.text + '\n');
+  put('cover.md', coverLetterToMarkdown(profile, cover));
+  put('recruiter-message.md', cover.recruiterMessage.text + '\n');
   put('answers.json', JSON.stringify(screening, null, 2));
   const html = toHtml(doc, language);
   put('resume.html', html);
@@ -115,11 +145,7 @@ export async function tailorJob(opts: {
   }
   put(
     'audit.json',
-    JSON.stringify(
-      { jobId: job.id, language, guard: result.guard, attempts: result.attempts, resume: resume.value, cover: cover.value },
-      null,
-      2,
-    ),
+    JSON.stringify({ jobId: job.id, language, guard: result.guard, attempts: result.attempts, resume, cover }, null, 2),
   );
   return result;
 }

@@ -35,7 +35,11 @@ const LANG_NAMES: Record<string, Record<Language, string>> = {
   Inglês: { 'pt-BR': 'Inglês', en: 'English' },
 };
 
-const fmt = (ym: string) => ym.replace(/^(\d{4})-(\d{2})$/, '$2/$1');
+const LEVEL_EN: Record<string, string> = {
+  Nativo: 'Native', Básico: 'Basic', Intermediário: 'Intermediate', Avançado: 'Advanced', Fluente: 'Fluent',
+};
+
+const fmt =(ym: string) => ym.replace(/^(\d{4})-(\d{2})$/, '$2/$1');
 
 function period(start: string | undefined, end: string | null | undefined, present: string) {
   if (!start && end === undefined) return undefined;
@@ -106,7 +110,10 @@ export function buildResumeDoc(profile: CandidateProfile, tailored: TailoredResu
       blocks: [
         {
           text: profile.languages
-            .map((l) => `${LANG_NAMES[l.name]?.[lang] ?? l.name}${l.level ? ` (${l.level})` : ''}`)
+            .map((l) => {
+              const level = l.level && lang === 'en' ? (LEVEL_EN[l.level] ?? l.level) : l.level;
+              return `${LANG_NAMES[l.name]?.[lang] ?? l.name}${level ? ` (${level})` : ''}`;
+            })
             .join(' · '),
         },
       ],

@@ -9,7 +9,8 @@ Arquitetura e schemas detalhados: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 - Playwright (executor e conectores que exigem navegador)
 - SQLite via `better-sqlite3` + Drizzle ORM (migrations versionadas)
 - Vitest (testes), Pino (logs estruturados JSON), ESLint + Prettier
-- LLM: Claude API (SDK `@anthropic-ai/sdk`) atrás de uma interface `LlmClient`
+- LLM: **Google Gemini** (`@google/genai`, padrão `gemini-2.5-flash`) atrás da interface `LlmClient` (`src/tailoring/llm-client.ts`). Anthropic continua disponível como provedor alternativo. Provedor escolhido por `LLM_PROVIDER` (`gemini` | `anthropic`) em `src/llm/index.ts`; novos provedores = nova classe que implementa `LlmClient`.
+- Variáveis (`.env`): `GEMINI_API_KEY`, `GEMINI_MODEL` (opcional), `LLM_PROVIDER` (opcional), `ANTHROPIC_API_KEY` (só se usar Anthropic). O `.env` nunca é commitado.
 - Dashboard: Fastify + HTMX (ou CLI com `@clack/prompts`) — decidir na Fase 4
 
 ## Regras inegociáveis
@@ -61,7 +62,8 @@ Arquitetura e schemas detalhados: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 ## Fases
 1. CLAUDE.md + stack + árvore + schemas (este documento) ✅
 2. Init, `data/profile.json` template, ingestão + scoring com testes ✅
-3. Gerador de currículo/cover letter ATS-friendly + trava anti-alucinação ✅ (`npm run jobpilot -- tailor [n]`, requer `ANTHROPIC_API_KEY` e `npx playwright install chromium` p/ PDF)
+3. Gerador de currículo/cover letter ATS-friendly + trava anti-alucinação ✅ (`npm run jobpilot -- tailor [n]`, requer `GEMINI_API_KEY` e `npx playwright install chromium` p/ PDF)
+   - Fluxo manual (sem API): `export-prompt <jobId>` gera o prompt p/ colar no chat do Gemini; `import-tailored <jobId> <arquivo.json>` valida o JSON na MESMA trava `tailoring/guard` e só então grava os documentos e leva a vaga a `QUEUED_REVIEW`. O prompt exportado nunca inclui contato/PII. Botão equivalente na tela de inspeção do dashboard.
 4. Executor Playwright + dashboard de revisão e aprovação ✅ (`npm run jobpilot -- dashboard` → http://localhost:3000)
    - Política de envio em `src/executor/policy.ts`: envio final só com `AUTO_APPLY` + allowlist (`config/approvals.json`) + aprovação humana. Caso contrário preenche e para.
    - CAPTCHA, login ou pergunta obrigatória sem resposta (`NEEDS_HUMAN`) => pausa, notifica e registra em `job_events`. Nunca chuta resposta.

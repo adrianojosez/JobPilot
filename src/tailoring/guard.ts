@@ -14,6 +14,9 @@ interface Source {
   tech: string[];
 }
 
+/** Idiomas não têm id no perfil: o id é derivado da posição. */
+export const languageId = (index: number) => `lang-${index + 1}`;
+
 export function buildSourceIndex(profile: CandidateProfile): Map<string, Source> {
   const m = new Map<string, Source>();
   const add = (id: string, text: string, tech: string[] = []) => m.set(id, { text, tech });
@@ -25,6 +28,8 @@ export function buildSourceIndex(profile: CandidateProfile): Map<string, Source>
   for (const e of profile.education) add(e.id, `${e.degree} ${e.institution} ${(e.notes ?? []).join(' ')} ${e.start ?? ''} ${e.end ?? ''}`);
   for (const c of profile.certifications) add(c.id, `${c.name} ${c.issuer ?? ''} ${c.year ?? ''}`);
   for (const p of profile.projects) add(p.id, `${p.name} ${p.description}`, p.tech);
+  const LANG_EN: Record<string, string> = { Inglês: 'English', Português: 'Portuguese', Espanhol: 'Spanish' };
+  profile.languages.forEach((l, i) => add(languageId(i), `${l.name} ${LANG_EN[l.name] ?? ''} ${l.level ?? ''}`));
   for (const s of profile.skills) add(s.id, `${s.name} ${s.aliases.join(' ')}`, [s.name, ...s.aliases]);
   return m;
 }

@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import type { Logger } from 'pino';
 import type { ApplyResult } from '../executor/runner';
 import type { Notifier } from '../executor/types';
+import type { CandidateProfile } from '../schemas/candidate-profile';
+import { exportPrompt } from '../tailoring/manual';
 import type { ScreeningAnswer } from '../tailoring/schemas';
 import type { JobStatus } from '../schemas/application-record';
 import type { Tracker } from '../tracker/db';
@@ -28,6 +30,8 @@ export interface DashboardDeps {
   apply: (jobId: string) => Promise<ApplyResult>;
   outRoot?: string;
   htmxPath?: string;
+  /** habilita a exportação de prompt para uso manual no Gemini */
+  profile?: CandidateProfile;
 }
 
 const FILES: Record<string, string> = {
@@ -123,7 +127,7 @@ ${hasResume ? `<iframe sandbox src="/jobs/${esc(id)}/files/resume.html"></iframe
     }</div>`;
 
     const body = `<p><a href="/?status=${esc(row.status)}">← voltar</a></p>
-<div class="card">${actions(id)}</div>
+<div class="card">${actions(id)}${deps.profile ? `<p><a href="/jobs/${esc(id)}/prompt">📋 Exportar prompt para o Gemini (modo manual)</a></p>` : ''}</div>
 <div class="cols"><div>${left}</div><div>${right}</div></div>
 <div class="card"><h3>Histórico de eventos</h3>${eventsTable(tracker.events(id))}</div>`;
     return reply.type('text/html').send(layout(`${p.company} — ${p.title}`, body));
@@ -133,6 +137,20 @@ ${hasResume ? `<iframe sandbox src="/jobs/${esc(id)}/files/resume.html"></iframe
     const { id } = req.params as { id: string };
     if (!tracker.get(id)) return reply.code(404).send('não encontrada');
     return reply.type('text/html').send(actions(id));
+  });
+
+  app.get('/jobs/:id/prompt', async (req, reply) => {
+    const { id } = req.params as { id: string };
+    const row = tracker.get(id);
+    if (!row || !deps.profile) return reply.code(404).send('indisponível');
+    const prompt = exportPrompt(row.posting, deps.profile);
+    const body = `<p><a href="/jobs/${esc(id)}">← voltar</a></p>
+<div class="card"><h3>Prompt para o chat do Gemini</h3>
+<p class="muted">Cole no Gemini, copie o JSON da resposta para um arquivo e rode:<br>
+<code>npm run jobpilot -- import-tailored ${esc(id)} resposta.json</code></p>
+<p><button class="ok" onclick="navigator.clipboard.writeText(document.getElementById('p').value).then(()=>this.textContent='Copiado!')">Copiar prompt</button></p>
+<textarea id="p" readonly style="width:100%;height:520px;font-family:monospace;font-size:12px">${esc(prompt)}</textarea></div>`;
+    return reply.type('text/html').send(layout('Prompt manual', body));
   });
 
   app.get('/jobs/:id/files/:name', async (req, reply) => {

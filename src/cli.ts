@@ -27,14 +27,43 @@ async function main() {
       tracker.close();
     }
   } else if (cmd === 'tailor') {
-    const { AnthropicLlmClient } = await import('./tailoring/llm-client');
+    const { createLlmClient } = await import('./llm');
     const { tailorScored } = await import('./pipeline/tailor-step');
     const tracker = Tracker.open(config.dbPath);
     try {
       const limit = Number(process.argv[3]) || 5;
       console.table(
-        await tailorScored({ tracker, profile: loadProfile(), llm: new AnthropicLlmClient(), logger, limit }),
+        await tailorScored({ tracker, profile: loadProfile(), llm: createLlmClient(), logger, limit }),
       );
+    } finally {
+      tracker.close();
+    }
+  } else if (cmd === 'export-prompt' || cmd === 'import-tailored') {
+    const { exportPrompt, importTailored, readImportFile } = await import('./tailoring/manual');
+    const tracker = Tracker.open(config.dbPath);
+    try {
+      const wanted = process.argv[3];
+      if (!wanted) throw new Error(`uso: ${cmd} <jobId> ${cmd === 'import-tailored' ? '<arquivo.json>' : ''}`);
+      const matches = tracker.list().filter((r) => r.id === wanted || r.id.startsWith(wanted));
+      if (matches.length !== 1) throw new Error(`jobId "${wanted}" ${matches.length ? 'ambíguo' : 'não encontrado'} (use \`list\`)`);
+      const row = matches[0]!;
+      const profile = loadProfile();
+      if (cmd === 'export-prompt') {
+        process.stdout.write(exportPrompt(row.posting, profile) + '\n');
+      } else {
+        const file = process.argv[4];
+        if (!file) throw new Error('uso: import-tailored <jobId> <arquivo.json>');
+        const r = await importTailored({ jobId: row.id, raw: readImportFile(file), tracker, profile });
+        if (r.ok) {
+          console.log(`OK: documentos em ${r.outDir}; vaga em QUEUED_REVIEW.`);
+          for (const w of r.warnings) console.log(`aviso: ${w}`);
+        } else {
+          console.error('REJEITADO pela trava anti-alucinação (nada foi gravado):');
+          for (const v of [...r.guard.resume.violations, ...r.guard.cover.violations]) console.error(` - ${v}`);
+          console.error('Cole estas violações no chat e peça para corrigir, depois importe de novo.');
+          process.exitCode = 1;
+        }
+      }
     } finally {
       tracker.close();
     }
@@ -50,6 +79,7 @@ async function main() {
       tracker,
       logger,
       notifier,
+      profile,
       apply: (jobId) =>
         applyToJob(jobId, { tracker, profile, mode: config.mode, approvals, logger, notifier }),
     });
@@ -59,12 +89,12 @@ async function main() {
   } else if (cmd === 'list') {
     const tracker = Tracker.open(config.dbPath);
     for (const r of tracker.list(['SCORED', 'QUEUED_REVIEW'])) {
-      console.log(`${String(r.score).padStart(3)}  ${r.posting.company} — ${r.posting.title}\n     ${r.posting.url}`);
+      console.log(`${String(r.score).padStart(3)}  [${r.id.slice(0, 8)}] ${r.posting.company} — ${r.posting.title}\n     ${r.posting.url}`);
     }
     console.table(tracker.countByStatus());
     tracker.close();
   } else {
-    console.log('uso: npm run jobpilot -- <run|tailor [n]|dashboard|list>   (modo atual: ' + config.mode + ')');
+    console.log('uso: npm run jobpilot -- <run|tailor [n]|dashboard|list|export-prompt <jobId>|import-tailored <jobId> <arquivo.json>>   (modo atual: ' + config.mode + ')');
   }
 }
 

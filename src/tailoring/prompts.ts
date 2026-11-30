@@ -1,5 +1,6 @@
 import type { CandidateProfile } from '../schemas/candidate-profile';
 import type { JobPosting } from '../schemas/job-posting';
+import { languageId } from './guard';
 import type { Language } from './schemas';
 
 const RULES = `REGRAS INEGOCIÁVEIS:
@@ -24,7 +25,31 @@ export function profileForPrompt(p: CandidateProfile) {
     skills: p.skills.map((s) => ({ id: s.id, name: s.name })),
     education: p.education.map((e) => ({ id: e.id, degree: e.degree, institution: e.institution, notes: e.notes })),
     certifications: p.certifications,
+    languages: p.languages.map((l, i) => ({ id: languageId(i), name: l.name, level: l.level })),
   };
+}
+
+/**
+ * Prompt único para uso manual (colar no chat do Gemini): pede resume + cover
+ * num só JSON, que depois é validado por `import-tailored` com a mesma trava.
+ */
+export function manualPrompt(profile: CandidateProfile, job: JobPosting, lang: Language): string {
+  const r = resumePrompt(profile, job, lang);
+  const c = coverPrompt(profile, job, lang);
+  const grab = (s: string) => s.slice(s.indexOf('Formato:') + 'Formato:'.length).trim();
+  return `${r.system}
+
+${r.user.split('Formato:')[0]!.trim()}
+
+TAREFA: gere DOIS documentos e devolva UM ÚNICO objeto JSON válido (sem markdown, sem comentários) com as chaves "resume" e "cover":
+
+"resume" segue este formato:
+${grab(r.user)}
+
+"cover" segue este formato (não cite nome nem contato do candidato no texto):
+${grab(c.user)}
+
+Resposta final esperada: {"resume": {...}, "cover": {...}}`;
 }
 
 const jd = (job: JobPosting) =>
