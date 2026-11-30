@@ -1,0 +1,103 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Funil — JobPilot (somente leitura)</title><style>
+*{box-sizing:border-box}body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f5f6f8;color:#1c1f26}
+header{background:#1c1f26;color:#fff;padding:10px 20px}header a{color:#fff;text-decoration:none;font-weight:600}
+main{padding:16px 20px;max-width:1500px;margin:auto}.funnel{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.funnel a{background:#fff;border:1px solid #d9dce3;border-radius:8px;padding:8px 14px;text-decoration:none;color:inherit;min-width:110px}
+.funnel a.on{border-color:#2f6fed;box-shadow:0 0 0 2px #2f6fed33}.funnel b{display:block;font-size:22px}
+.funnel small{color:#5b6270;font-size:11px}table{width:100%;border-collapse:collapse;background:#fff;border-radius:8px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid #eceef2;text-align:left;font-size:14px;vertical-align:top}th{background:#fafbfc}
+.score{font-weight:700;border-radius:12px;padding:2px 9px;background:#e8f0ff}.pro{color:#13795b}.con{color:#b42318}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:1000px){.cols{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #d9dce3;border-radius:8px;padding:12px;margin-bottom:12px}.card h3{margin:0 0 8px;font-size:15px}
+pre{white-space:pre-wrap;word-wrap:break-word;margin:0;font-family:inherit;font-size:13px;max-height:560px;overflow:auto}
+iframe{width:100%;height:620px;border:1px solid #d9dce3;border-radius:6px;background:#fff}
+button{border:0;border-radius:6px;padding:8px 14px;font-weight:600;cursor:pointer;margin-right:6px}
+.ok{background:#13795b;color:#fff}.warn{background:#fdb022}.bad{background:#b42318;color:#fff}.neutral{background:#e4e7ec}
+.alert{padding:8px 12px;border-radius:6px;margin-bottom:6px;font-size:13px}.alert.warn{background:#fff4d6}.alert.info{background:#e6f4ea}
+.human{background:#fff4d6;padding:2px 6px;border-radius:4px}.muted{color:#5b6270;font-size:12px}
+</style></head>
+<body><header><a href="/index.html">JobPilot</a> <span class="muted" style="color:#c9cdd6">· versão web somente leitura</span></header>
+<main><div class="alert info">Snapshot de 2026-11-30 19:37 UTC. Aprovar, pular e candidatar só no dashboard local (<code>npm run jobpilot -- dashboard</code>).</div><div class="funnel"><span class="funnel-item" style="background:#fff;border:1px solid #d9dce3;border-radius:8px;padding:8px 14px;min-width:110px" title="NEW"><small style="color:#5b6270;font-size:11px;display:block">Nova</small><b style="font-size:22px">0</b></span><span class="funnel-item" style="background:#fff;border:1px solid #d9dce3;border-radius:8px;padding:8px 14px;min-width:110px" title="SCORED"><small style="color:#5b6270;font-size:11px;display:block">Pontuada</small><b style="font-size:22px">16</b></span><span class="funnel-item" style="background:#fff;border:1px solid #d9dce3;border-radius:8px;padding:8px 14px;min-width:110px" title="TAILORED"><small style="color:#5b6270;font-size:11px;display:block">Currículo gerado</small><b style="font-size:22px">0</b></span><span class="funnel-item" style="background:#fff;border:1px solid #d9dce3;border-radius:8px;padding:8px 14px;min-width:110px" title="QUEUED_REVIEW"><small style="color:#5b6270;font-size:11px;display:block">Em revisão</small><b style="font-size:22px">4</b></span><span class="funnel-item" style="background:#fff;border:1px solid #d9dce3;border-radius:8px;padding:8px 14px;min-width:110px" title="APPLIED"><small style="color:#5b6270;font-size:11px;display:block">Aplicada</small><b style="font-size:22px">0</b></span><span class="funnel-item" style="background:#fff;border:1px solid #d9dce3;border-radius:8px;padding:8px 14px;min-width:110px" title="INTERVIEW"><small style="color:#5b6270;font-size:11px;display:block">Entrevista</small><b style="font-size:22px">0</b></span><span class="funnel-item" style="background:#fff;border:1px solid #d9dce3;border-radius:8px;padding:8px 14px;min-width:110px" title="REJECTED"><small style="color:#5b6270;font-size:11px;display:block">Rejeitada</small><b style="font-size:22px">0</b></span><span class="funnel-item" style="background:#fff;border:1px solid #d9dce3;border-radius:8px;padding:8px 14px;min-width:110px" title="SKIPPED"><small style="color:#5b6270;font-size:11px;display:block">Pulada</small><b style="font-size:22px">5234</b></span><span class="funnel-item" style="background:#fff;border:1px solid #d9dce3;border-radius:8px;padding:8px 14px;min-width:110px" title="FAILED"><small style="color:#5b6270;font-size:11px;display:block">Falhou</small><b style="font-size:22px">0</b></span></div><h2>Em revisão (4)</h2><table><tr><th>Pontuação</th><th>Empresa / Cargo</th><th>Regime / Modalidade</th><th>Prós e contras</th><th></th></tr><tr><td><span class="score">90</span></td>
+<td><b>jobgether</b><br>Desenvolvedor de Software<br><span class="muted">lever · Brazil</span></td>
+<td>PJ / Remoto</td>
+<td><div class="pro">+ stack em comum: TypeScript, JavaScript, Node.js, SQL, REST APIs, Git</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− senioridade não informada</div></td>
+<td><a href="/jobs/770ca2f4-d798-4332-ac8d-0ecac4f89c07.html">Detalhes →</a></td></tr><tr><td><span class="score">90</span></td>
+<td><b>jobgether</b><br>Desenvolvedor(a) Back-end Pleno<br><span class="muted">lever · Brazil</span></td>
+<td>PJ / Remoto</td>
+<td><div class="pro">+ stack em comum: JavaScript, Node.js, PostgreSQL, Git</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: Docker</div></td>
+<td><a href="/jobs/8dc4b2b3-2772-44b7-a024-b0a1ab1e865c.html">Detalhes →</a></td></tr><tr><td><span class="score">90</span></td>
+<td><b>jobgether</b><br>Senior FullStack .Net Software Engineer<br><span class="muted">lever · Brazil</span></td>
+<td>Não informado / Remoto</td>
+<td><div class="pro">+ stack em comum: TypeScript, JavaScript, HTML, CSS, SQL, SQL Server, REST APIs, Git, Analytics, .NET, C#, Azure</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: CI/CD</div><div class="con">− regime de contratação não informado</div></td>
+<td><a href="/jobs/ffae07b8-8e5b-4f9d-8dc3-17c02b944b3e.html">Detalhes →</a></td></tr><tr><td><span class="score">77</span></td>
+<td><b>vtex</b><br>Senior Software Engineer, Frontend<br><span class="muted">greenhouse · Brazil</span></td>
+<td>Contrato internacional / Não informado</td>
+<td><div class="pro">+ stack em comum: TypeScript, React, CSS</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ senioridade compatível (senior)</div><div class="con">− tecnologias fora do seu perfil: GraphQL</div><div class="con">− modalidade não informada</div><div class="con">− publicada há 844 dias</div></td>
+<td><a href="/jobs/f3cc681c-3f28-4d43-98bd-56e5627a6030.html">Detalhes →</a></td></tr></table><h2>Pontuada (16)</h2><table><tr><th>Pontuação</th><th>Empresa / Cargo</th><th>Regime / Modalidade</th><th>Prós e contras</th><th></th></tr><tr><td><span class="score">89</span></td>
+<td><b>jobgether</b><br>Pessoa Desenvolvedora ServiceNow - Sênior<br><span class="muted">lever · Brazil</span></td>
+<td>CLT / Remoto</td>
+<td><div class="pro">+ stack em comum: JavaScript, Angular, REST APIs, Analytics</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: CI/CD</div></td>
+<td><a href="/jobs/6cf3e293-3140-4d84-b6db-8400f84a0a4b.html">Detalhes →</a></td></tr><tr><td><span class="score">88</span></td>
+<td><b>jobgether</b><br>Senior Full Stack Engineer – Frontend Focused<br><span class="muted">lever · Brazil</span></td>
+<td>PJ / Remoto</td>
+<td><div class="pro">+ stack em comum: TypeScript, JavaScript, React, Node.js, HTML, CSS, SQL, PostgreSQL, REST APIs</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: Docker, Kubernetes, AWS, GCP</div></td>
+<td><a href="/jobs/ac2e6d4f-18c4-45ac-a9c7-85395f79b0d2.html">Detalhes →</a></td></tr><tr><td><span class="score">84</span></td>
+<td><b>jobgether</b><br>Front-end Developer (React / Next.js)<br><span class="muted">lever · Brazil</span></td>
+<td>Não informado / Remoto</td>
+<td><div class="pro">+ stack em comum: TypeScript, JavaScript, React, Next.js, REST APIs, Git</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: Figma</div><div class="con">− senioridade não informada</div><div class="con">− regime de contratação não informado</div></td>
+<td><a href="/jobs/c64d8ef8-d4d9-457c-8100-8649ae978fca.html">Detalhes →</a></td></tr><tr><td><span class="score">84</span></td>
+<td><b>jobgether</b><br>Software Engineer (.NET, React.js )<br><span class="muted">lever · Brazil</span></td>
+<td>Não informado / Remoto</td>
+<td><div class="pro">+ stack em comum: JavaScript, React, HTML, CSS, SQL, .NET, C#</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: CI/CD</div><div class="con">− senioridade não informada</div><div class="con">− regime de contratação não informado</div></td>
+<td><a href="/jobs/f5be6867-f519-4546-bb24-545fcbfd0bf0.html">Detalhes →</a></td></tr><tr><td><span class="score">83</span></td>
+<td><b>jobgether</b><br>Senior Full-Stack TypeScript Developer<br><span class="muted">lever · Brazil</span></td>
+<td>Não informado / Remoto</td>
+<td><div class="pro">+ stack em comum: TypeScript, React, CSS, PostgreSQL, Git</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: Python, AWS, CI/CD</div><div class="con">− regime de contratação não informado</div></td>
+<td><a href="/jobs/8218e40b-4de2-450c-ac2a-8a64518208bc.html">Detalhes →</a></td></tr><tr><td><span class="score">82</span></td>
+<td><b>gympass</b><br>Mid-level Backend Software Engineer | Professional Services <br><span class="muted">greenhouse · Brazil (Remote)</span></td>
+<td>Não informado / Remoto</td>
+<td><div class="pro">+ stack em comum: TypeScript, JavaScript, Node.js, SQL, PostgreSQL</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: MySQL, Docker, Kubernetes</div><div class="con">− regime de contratação não informado</div></td>
+<td><a href="/jobs/85c089f5-5937-478c-ad02-74c434829064.html">Detalhes →</a></td></tr><tr><td><span class="score">82</span></td>
+<td><b>gympass</b><br>Senior Software Engineer | CX Tech <br><span class="muted">greenhouse · Brazil (Remote)</span></td>
+<td>Não informado / Remoto</td>
+<td><div class="pro">+ stack em comum: JavaScript, Node.js, Git</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: AWS, CI/CD</div><div class="con">− regime de contratação não informado</div></td>
+<td><a href="/jobs/e157662e-aac4-4eb8-857c-7d1957a24f43.html">Detalhes →</a></td></tr><tr><td><span class="score">82</span></td>
+<td><b>jobgether</b><br>Lead Python Full-Stack Developer (JavaScript, ReactJS)<br><span class="muted">lever · Brazil</span></td>
+<td>Não informado / Remoto</td>
+<td><div class="pro">+ stack em comum: JavaScript, React, C#, Azure</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: Python, GCP</div><div class="con">− regime de contratação não informado</div></td>
+<td><a href="/jobs/1b867992-a3dc-4c8a-84ac-3bf4dbe7bab3.html">Detalhes →</a></td></tr><tr><td><span class="score">80</span></td>
+<td><b>jobgether</b><br>Pessoa Desenvolvedora Full Stack - Sênior<br><span class="muted">lever · Brazil</span></td>
+<td>PJ / Remoto</td>
+<td><div class="pro">+ stack em comum: JavaScript, React, Angular, .NET, Azure</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: Vue.js, Java, AWS, CI/CD</div></td>
+<td><a href="/jobs/c516da70-81b7-496c-b024-69a1fe21ea3d.html">Detalhes →</a></td></tr><tr><td><span class="score">79</span></td>
+<td><b>jobgether</b><br>Senior Developer (Python/React/AI)<br><span class="muted">lever · Brazil</span></td>
+<td>Não informado / Remoto</td>
+<td><div class="pro">+ stack em comum: React, Git, .NET, Azure</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: Python, Java, CI/CD</div><div class="con">− regime de contratação não informado</div></td>
+<td><a href="/jobs/a3f907de-7127-4675-a045-399c4795d70d.html">Detalhes →</a></td></tr><tr><td><span class="score">77</span></td>
+<td><b>jobgether</b><br>Desenvolvedor(a) Fullstack Sênior<br><span class="muted">lever · Brazil</span></td>
+<td>Não informado / Remoto</td>
+<td><div class="pro">+ stack em comum: TypeScript, JavaScript, HTML, CSS, PostgreSQL, REST APIs, Git</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: Vue.js, MySQL, Go, Ruby, Docker, Kubernetes, AWS, Jest, Figma</div><div class="con">− regime de contratação não informado</div></td>
+<td><a href="/jobs/e82cc2d8-7ffe-4a51-b8e7-9870f0873d77.html">Detalhes →</a></td></tr><tr><td><span class="score">77</span></td>
+<td><b>Lemon.io</b><br>Senior React Full-stack Developer<br><span class="muted">remotive · LATAM, Europe, USA, Canada, APAC</span></td>
+<td>Não informado / Remoto</td>
+<td><div class="pro">+ stack em comum: TypeScript, JavaScript, React, React Native, Next.js, Node.js, Angular, .NET, C#, PHP, Azure</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: Vue.js, Python, Java, Go, Ruby, Rust, AWS, GCP</div><div class="con">− regime de contratação não informado</div></td>
+<td><a href="/jobs/904e8895-6a9b-4886-a043-aed707e4d428.html">Detalhes →</a></td></tr><tr><td><span class="score">75</span></td>
+<td><b>jobgether</b><br>Engenheiro Desenvolvedor Full Stack Mobile<br><span class="muted">lever · Brazil</span></td>
+<td>PJ / Remoto</td>
+<td><div class="pro">+ stack em comum: JavaScript, React, Node.js, Angular</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: MongoDB, Python, Java, Redis</div><div class="con">− senioridade não informada</div></td>
+<td><a href="/jobs/494c200b-e84e-4fdb-9f6b-e07cac9559f7.html">Detalhes →</a></td></tr><tr><td><span class="score">75</span></td>
+<td><b>jobgether</b><br>Pessoa Desenvolvedora Ruby on Rails - Sênior<br><span class="muted">lever · Brazil</span></td>
+<td>Não informado / Remoto</td>
+<td><div class="pro">+ stack em comum: TypeScript, PostgreSQL, REST APIs, Git</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: Ruby, Docker, Kubernetes, AWS, Redis, CI/CD</div><div class="con">− regime de contratação não informado</div></td>
+<td><a href="/jobs/ec6f1260-c045-44b2-acbc-a36c35b512e3.html">Detalhes →</a></td></tr><tr><td><span class="score">73</span></td>
+<td><b>jobgether</b><br>Software Engineer (.NET, Vue.js)<br><span class="muted">lever · Brazil</span></td>
+<td>Não informado / Remoto</td>
+<td><div class="pro">+ stack em comum: JavaScript, REST APIs, .NET, Azure</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ 100% remoto</div><div class="con">− tecnologias fora do seu perfil: Vue.js, AWS, GCP</div><div class="con">− senioridade não informada</div><div class="con">− regime de contratação não informado</div></td>
+<td><a href="/jobs/920559b9-610e-4c1f-9da2-e06b05f80ce2.html">Detalhes →</a></td></tr><tr><td><span class="score">71</span></td>
+<td><b>vtex</b><br>Associate Field Software Engineer<br><span class="muted">greenhouse · Brazil</span></td>
+<td>Contrato internacional / Não informado</td>
+<td><div class="pro">+ stack em comum: React, REST APIs, SEO</div><div class="pro">+ cargo alinhado ao foco</div><div class="pro">+ regime aceito (international_contract)</div><div class="con">− tecnologias fora do seu perfil: GraphQL</div><div class="con">− modalidade não informada</div><div class="con">− senioridade não informada</div></td>
+<td><a href="/jobs/239c8411-4259-42b6-8610-e4455d21258b.html">Detalhes →</a></td></tr></table><p class="muted">5234 vagas descartadas pelos filtros não são listadas.</p></main></body></html>
