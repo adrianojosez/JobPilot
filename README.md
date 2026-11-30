@@ -21,7 +21,7 @@ Edite o `.env`:
 | Variável | Descrição | Padrão |
 |---|---|---|
 | `GEMINI_API_KEY` | Chave do Google AI Studio (https://aistudio.google.com/apikey) | — (obrigatória) |
-| `GEMINI_MODEL` | Modelo Gemini usado no tailoring | `gemini-2.5-flash` |
+| `GEMINI_MODEL` | Modelo Gemini usado no tailoring | `gemini-flash-latest` |
 | `LLM_PROVIDER` | `gemini` ou `anthropic` | `gemini` |
 | `ANTHROPIC_API_KEY` | Só se `LLM_PROVIDER=anthropic` | — |
 | `LOG_LEVEL` | Nível dos logs (pino) | `info` |

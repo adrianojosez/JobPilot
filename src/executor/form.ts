@@ -73,8 +73,13 @@ async function labelOf(el: Locator): Promise<string> {
   return el.evaluate((n) => {
     const input = n as HTMLInputElement;
     const fromLabels = input.labels?.[0]?.textContent;
+    const labelledBy = (input.getAttribute('aria-labelledby') ?? '')
+      .split(/s+/)
+      .map((i) => (i ? document.getElementById(i)?.textContent : ''))
+      .join(' ')
+      .trim();
     const id = input.id ? document.querySelector(`label[for="${CSS.escape(input.id)}"]`)?.textContent : '';
-    return (fromLabels || id || input.getAttribute('aria-label') || input.placeholder || input.name || '')
+    return (fromLabels || labelledBy || id || input.getAttribute('aria-label') || input.placeholder || input.name || '')
       .replace(/\s+/g, ' ')
       .trim();
   });
@@ -116,7 +121,25 @@ export async function resolveRequiredFields(
       blockers.push({ kind: 'NEEDS_HUMAN', detail: `pergunta obrigatória sem resposta: "${label}"` });
     }
   }
-  return blockers;
+  return summarize(blockers);
+}
+
+/**
+ * Agrupa as perguntas sem resposta em UM blocker legível (formulários reais têm dezenas de
+ * campos obrigatórios; a lista crua tornava a mensagem ilegível).
+ */
+function summarize(blockers: Blocker[]): Blocker[] {
+  const labels = blockers.map((b) => b.detail.match(/"(.*)"$/)?.[1] ?? b.detail);
+  if (labels.length <= 1) return blockers;
+  const named = [...new Set(labels.filter((l) => !/^campo d+$/.test(l)))];
+  const unnamed = labels.length - labels.filter((l) => !/^campo d+$/.test(l)).length;
+  const list = named.slice(0, 8).join(', ') + (named.length > 8 ? `, +${named.length - 8}` : '');
+  return [
+    {
+      kind: 'NEEDS_HUMAN',
+      detail: `${labels.length} campos obrigatórios sem resposta no perfil: ${list}${unnamed ? ` (+${unnamed} sem rótulo)` : ''}`,
+    },
+  ];
 }
 
 /** Preenchimento padrão de contato, comum às plataformas. */

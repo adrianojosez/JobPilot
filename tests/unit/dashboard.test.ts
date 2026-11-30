@@ -167,3 +167,73 @@ describe('dashboard', () => {
     expect((await app.inject({ method: 'GET', url: '/' })).body).not.toContain('unpkg.com');
   });
 });
+
+describe('dashboard — regressão do clique "Aprovar e disparar" (415 mudo)', () => {
+  const FORM = { ...HX, 'content-type': 'application/x-www-form-urlencoded' };
+
+  it('aceita o POST do htmx (form-urlencoded, corpo vazio) em vez de responder 415', async () => {
+    const { app, apply, job } = setup();
+    const res = await app.inject({ method: 'POST', url: `/jobs/${job.id}/approve`, headers: FORM, payload: '' });
+    expect(res.statusCode).toBe(200);
+    expect(res.body).toContain('Executor iniciado');
+    expect(apply).toHaveBeenCalledTimes(1);
+    const skip = await app.inject({ method: 'POST', url: `/jobs/${job.id}/skip`, headers: FORM, payload: '' });
+    expect(skip.statusCode).toBe(200);
+  });
+
+  it('o layout manda o htmx exibir respostas 4xx/5xx (erro nunca fica mudo)', async () => {
+    const { app } = setup();
+    const html = (await app.inject({ method: 'GET', url: '/' })).body;
+    expect(html).toContain('name="htmx-config"');
+    expect(html).toContain('"code":"[45].."');
+    expect(html).toMatch(/"code":"\[45\]\.\.","swap":true/);
+  });
+
+  it('mostra na UI o resultado do executor (pausa) depois que ele termina', async () => {
+    const { app, job } = setup(async () => ({
+      outcome: 'PAUSED',
+      blockers: [{ kind: 'CAPTCHA', detail: 'x' }],
+      filled: ['nome', 'email'],
+      reason: 'CAPTCHA: resolva manualmente',
+    }));
+    await app.inject({ method: 'POST', url: `/jobs/${job.id}/approve`, headers: HX });
+    await new Promise((r) => setTimeout(r, 20));
+    const frag = await app.inject({ method: 'GET', url: `/jobs/${job.id}/actions` });
+    expect(frag.body).toContain('parcialmente preenchido');
+    expect(frag.body).toContain('nome, email');
+    expect(frag.body).toContain('CAPTCHA: resolva manualmente');
+  });
+
+  it('se o executor lançar erro, a UI e o histórico mostram o motivo', async () => {
+    const { app, job, tracker } = setup(async () => {
+      throw new Error('chromium não encontrado');
+    });
+    await app.inject({ method: 'POST', url: `/jobs/${job.id}/approve`, headers: HX });
+    await new Promise((r) => setTimeout(r, 20));
+    const frag = await app.inject({ method: 'GET', url: `/jobs/${job.id}/actions` });
+    expect(frag.body).toContain('Executor falhou: chromium não encontrado');
+    expect(tracker.events(job.id).some((e) => /executor lançou erro: chromium/.test(e.reason ?? ''))).toBe(true);
+    expect(tracker.get(job.id)?.status).toBe('QUEUED_REVIEW'); // continua tentável
+  });
+
+  it('E2E no navegador real: clicar em "Aprovar" + OK chega ao executor e mostra o resultado', async () => {
+    const { chromium } = await import('playwright');
+    const { app, apply, job } = setup(async () => ({
+      outcome: 'FILLED_AWAITING_HUMAN', blockers: [], filled: ['nome'], reason: 'x',
+    }));
+    await app.listen({ port: 0, host: '127.0.0.1' });
+    const port = (app.server.address() as { port: number }).port;
+    const browser = await chromium.launch({ headless: true });
+    try {
+      const page = await browser.newPage();
+      page.on('dialog', (d) => void d.accept());
+      await page.goto(`http://127.0.0.1:${port}/jobs/${job.id}`);
+      await page.getByRole('button', { name: /Aprovar e disparar/ }).click();
+      await page.getByText('Formulário preenchido', { exact: false }).first().waitFor({ timeout: 10_000 });
+      expect(apply).toHaveBeenCalledTimes(1);
+    } finally {
+      await browser.close();
+      await app.close();
+    }
+  }, 40_000);
+});

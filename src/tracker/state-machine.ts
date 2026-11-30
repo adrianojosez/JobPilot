@@ -9,7 +9,7 @@ const TRANSITIONS: Record<JobStatus, JobStatus[]> = {
   INTERVIEW: ['REJECTED'],
   REJECTED: [],
   SKIPPED: ['NEW'], // reabrir manualmente
-  FAILED: ['NEW', 'SKIPPED'], // nova tentativa
+  FAILED: ['NEW', 'SKIPPED', 'SCORED'], // nova tentativa (SCORED = refazer o tailoring)
 };
 
 export class IllegalTransitionError extends Error {

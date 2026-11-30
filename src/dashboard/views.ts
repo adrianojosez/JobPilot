@@ -65,6 +65,7 @@ export const workModeLabel = (s: string) => WORKMODE_LABEL[s] ?? s;
 
 export function layout(title: string, body: string): string {
   return `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="htmx-config" content='{"responseHandling":[{"code":"204","swap":false},{"code":"[23]..","swap":true},{"code":"[45]..","swap":true,"error":true}]}'>
 <title>${esc(title)} — JobPilot</title><style>${CSS}</style><script src="/static/htmx.min.js"></script></head>
 <body><header><a href="/">JobPilot</a></header><main>${body}</main></body></html>`;
 }

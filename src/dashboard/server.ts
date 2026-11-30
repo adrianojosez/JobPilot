@@ -69,9 +69,47 @@ export function buildDashboard(deps: DashboardDeps): FastifyInstance {
     return existsSync(p) ? readFileSync(p, 'utf8') : undefined;
   };
 
+  // htmx envia POST como application/x-www-form-urlencoded (corpo vazio). Sem parser o Fastify
+  // responde 415 e o clique "não faz nada". Aceita e ignora o corpo.
+  app.addContentTypeParser('application/x-www-form-urlencoded', { parseAs: 'string' }, (_req, body, done) => {
+    done(null, Object.fromEntries(new URLSearchParams(body as string)));
+  });
+
+  // Qualquer falha em rota de vaga vira um aviso visível na própria UI (nunca um clique mudo).
+  app.setErrorHandler((error: Error & { statusCode?: number }, req, reply) => {
+    const err = error;
+    const id = (req.params as { id?: string } | undefined)?.id;
+    deps.logger.error({ url: req.url, err: String(err) }, 'erro na dashboard');
+    const msg = `Erro: ${err instanceof Error ? err.message : String(err)}`;
+    if (id && tracker.get(id)) {
+      return reply.code(err.statusCode && err.statusCode < 500 ? err.statusCode : 500).type('text/html').send(actions(id, msg));
+    }
+    return reply.code(err.statusCode ?? 500).type('text/plain').send(msg);
+  });
+
+  /** Último resultado do executor por vaga, mostrado na UI após o término. */
+  const lastResult = new Map<string, string>();
+  const describe = (r: ApplyResult): string => {
+    switch (r.outcome) {
+      case 'FILLED_AWAITING_HUMAN':
+        return `Formulário preenchido (${r.filled.join(', ') || 'sem campos'}). Revise na janela do navegador, envie manualmente e depois clique em "Marcar como aplicada".`;
+      case 'PAUSED':
+        return `Formulário parcialmente preenchido (${r.filled.join(', ') || 'nada'}). Falta ação humana: ${r.reason}. A janela do navegador segue aberta: complete, envie e depois clique em "Marcar como aplicada".`;
+      case 'SUBMITTED':
+        return 'Candidatura enviada e confirmada.';
+      case 'SUBMIT_UNCONFIRMED':
+        return 'Envio realizado sem confirmação. Verifique no site antes de reenviar.';
+      case 'REFUSED':
+        return `Executor recusou: ${r.reason}`;
+      default:
+        return `Executor falhou: ${r.reason}`;
+    }
+  };
+
   const actions = (id: string, message?: string) => {
     const row = tracker.get(id)!;
-    return actionsFragment(row, { running: inFlight.has(id), message });
+    const running = inFlight.has(id);
+    return actionsFragment(row, { running, message: message ?? (running ? undefined : lastResult.get(id)) });
   };
 
   app.get('/static/htmx.min.js', async (_req, reply) => {
@@ -174,10 +212,21 @@ ${hasResume ? `<iframe sandbox src="/jobs/${esc(id)}/files/resume.html"></iframe
     if (action === 'approve') {
       if (row.status !== 'QUEUED_REVIEW') return conflict(reply, id, `Só vagas em QUEUED_REVIEW podem ser aprovadas (atual: ${row.status}).`);
       inFlight.add(id);
+      lastResult.delete(id);
       tracker.note(id, 'aprovada pelo usuário no dashboard');
       void deps
         .apply(id)
-        .catch((err) => deps.logger.error({ jobId: id, err: String(err) }, 'executor lançou erro'))
+        .then((r) => {
+          lastResult.set(id, describe(r));
+          deps.logger.info({ jobId: id, outcome: r.outcome, reason: r.reason }, 'executor concluído');
+        })
+        .catch((err) => {
+          const reason = String(err instanceof Error ? err.message : err);
+          lastResult.set(id, `Executor falhou: ${reason}`);
+          deps.notifier.notify('warn', id, `Executor falhou: ${reason}`);
+          try { tracker.note(id, `executor lançou erro: ${reason}`); } catch { /* vaga removida */ }
+          deps.logger.error({ jobId: id, err: reason }, 'executor lançou erro');
+        })
         .finally(() => inFlight.delete(id));
       return reply.type('text/html').send(actions(id, 'Executor iniciado. Acompanhe a janela do navegador e os alertas.'));
     }
