@@ -1,0 +1,25 @@
+import type { CandidateProfile } from '../schemas/candidate-profile';
+import type { Language, ScreeningAnswer } from './schemas';
+
+type Field = keyof CandidateProfile['screeningFacts'];
+
+const QUESTIONS: { field: Field; q: Record<Language, string> }[] = [
+  { field: 'salaryExpectation', q: { 'pt-BR': 'Qual sua pretensão salarial?', en: 'What are your salary expectations?' } },
+  { field: 'noticePeriod', q: { 'pt-BR': 'Qual seu prazo de aviso/início?', en: 'What is your notice period?' } },
+  { field: 'workAuthorization', q: { 'pt-BR': 'Possui autorização de trabalho?', en: 'Are you authorized to work?' } },
+  { field: 'relocation', q: { 'pt-BR': 'Tem disponibilidade para mudança?', en: 'Are you open to relocation?' } },
+  { field: 'availability', q: { 'pt-BR': 'Qual sua disponibilidade?', en: 'What is your availability?' } },
+];
+
+/**
+ * Determinístico, sem LLM: responde só com `screeningFacts`.
+ * Fato ausente => NEEDS_HUMAN (nunca chuta).
+ */
+export function answerScreening(profile: CandidateProfile, lang: Language): ScreeningAnswer[] {
+  return QUESTIONS.map(({ field, q }) => {
+    const v = profile.screeningFacts[field];
+    return v
+      ? { question: q[lang], answer: v, status: 'ANSWERED', sourceField: field }
+      : { question: q[lang], answer: null, status: 'NEEDS_HUMAN', sourceField: field };
+  });
+}

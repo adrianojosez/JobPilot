@@ -16,7 +16,8 @@ export type Money = z.infer<typeof Money>;
 export const CandidateProfile = z.object({
   basics: z.object({
     fullName: z.string(),
-    email: z.string(),
+    /** opcional: ausente => o gerador de currículo avisa que falta contato */
+    email: z.string().optional(),
     phone: z.string().optional(),
     location: z.string(),
     country: z.string(),
@@ -54,8 +55,9 @@ export const CandidateProfile = z.object({
       company: z.string(),
       title: z.string(),
       location: z.string().optional(),
-      start: YearMonth,
-      end: YearMonth.nullable(),
+      /** ausente = data desconhecida; nunca deve ser inventada */
+      start: YearMonth.optional(),
+      end: YearMonth.nullable().optional(),
       tech: z.array(z.string()),
       bullets: z.array(
         z.object({
@@ -74,6 +76,7 @@ export const CandidateProfile = z.object({
       degree: z.string(),
       start: YearMonth.optional(),
       end: YearMonth.nullable().optional(),
+      notes: z.array(z.string()).optional(),
     }),
   ),
   certifications: z.array(
@@ -102,7 +105,7 @@ export const CandidateProfile = z.object({
       aliases: z.array(z.string()),
     }),
   ),
-  languages: z.array(z.object({ name: z.string(), level: z.string() })),
+  languages: z.array(z.object({ name: z.string(), level: z.string().optional() })),
   /** fatos usados em triagens; ausente => NEEDS_HUMAN, nunca chute */
   screeningFacts: z.object({
     workAuthorization: z.string().optional(),

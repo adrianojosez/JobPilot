@@ -61,5 +61,5 @@ Arquitetura e schemas detalhados: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 ## Fases
 1. CLAUDE.md + stack + árvore + schemas (este documento) ✅
 2. Init, `data/profile.json` template, ingestão + scoring com testes ✅
-3. Gerador de currículo/cover letter ATS-friendly + trava anti-alucinação
+3. Gerador de currículo/cover letter ATS-friendly + trava anti-alucinação ✅ (`npm run jobpilot -- tailor [n]`, requer `ANTHROPIC_API_KEY` e `npx playwright install chromium` p/ PDF)
 4. Executor Playwright + CLI/dashboard de revisão e aprovação

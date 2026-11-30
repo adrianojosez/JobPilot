@@ -65,8 +65,20 @@ export function loadSources(path = 'config/sources.json'): SourcesConfig {
   return SourcesConfig.parse(readJson(path));
 }
 
+export function findPlaceholders(value: unknown, path = '$'): string[] {
+  if (typeof value === 'string') return /\[PREENCHER/i.test(value) ? [path] : [];
+  if (Array.isArray(value)) return value.flatMap((v, i) => findPlaceholders(v, `${path}[${i}]`));
+  if (value && typeof value === 'object') {
+    return Object.entries(value).flatMap(([k, v]) => findPlaceholders(v, `${path}.${k}`));
+  }
+  return [];
+}
+
 export function loadProfile(path = 'data/profile.json'): CandidateProfile {
-  const parsed = CandidateProfile.safeParse(readJson(path));
+  const raw = readJson(path);
+  const left = findPlaceholders(raw);
+  if (left.length) throw new Error(`profile com [PREENCHER] em: ${left.join(', ')}`);
+  const parsed = CandidateProfile.safeParse(raw);
   if (!parsed.success) throw new Error(`profile inválido (${path}): ${parsed.error.message}`);
   return parsed.data;
 }

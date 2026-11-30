@@ -15,7 +15,7 @@ const TECH: Record<string, string[]> = {
   'SQL Server': ['sql\\s*server', 'mssql', 't-sql'],
   MySQL: ['mysql'],
   MongoDB: ['mongo(?:db)?'],
-  'REST APIs': ['rest(?:ful)?(?:\\s*apis?)?'],
+  'REST APIs': ['rest(?:ful)?\\s*apis?', 'restful'],
   GraphQL: ['graphql'],
   Git: ['git(?:hub|lab)?'],
   'Google Tag Manager': ['gtm', 'google\\s*tag\\s*manager'],

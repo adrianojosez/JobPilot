@@ -26,6 +26,18 @@ async function main() {
     } finally {
       tracker.close();
     }
+  } else if (cmd === 'tailor') {
+    const { AnthropicLlmClient } = await import('./tailoring/llm-client');
+    const { tailorScored } = await import('./pipeline/tailor-step');
+    const tracker = Tracker.open(config.dbPath);
+    try {
+      const limit = Number(process.argv[3]) || 5;
+      console.table(
+        await tailorScored({ tracker, profile: loadProfile(), llm: new AnthropicLlmClient(), logger, limit }),
+      );
+    } finally {
+      tracker.close();
+    }
   } else if (cmd === 'list') {
     const tracker = Tracker.open(config.dbPath);
     for (const r of tracker.list(['SCORED', 'QUEUED_REVIEW'])) {
@@ -34,7 +46,7 @@ async function main() {
     console.table(tracker.countByStatus());
     tracker.close();
   } else {
-    console.log('uso: npm run jobpilot -- <run|list>   (modo atual: ' + config.mode + ')');
+    console.log('uso: npm run jobpilot -- <run|tailor [n]|list>   (modo atual: ' + config.mode + ')');
   }
 }
 
